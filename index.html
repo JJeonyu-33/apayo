@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아파요 프로토타입 r6 · iPhone 17 Pro</title>
+<meta name="claude:search" content="아파요(Apayo) 앱 프로토타입 r6를 아이폰 17 프로 화면 크기와 틀에 맞춘 판입니다. 한국에 사는 외국인이 증상 확인, 병원 찾기, 진료 통역, 약국, 복약 안내까지 따라가 보는 14개 화면을 휴대폰 틀 안에서 눌러 볼 수 있습니다. 파란색 중심의 모바일 앱 목업, 클릭형 시안입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, kind — a hospital helper for a foreigner who is sick
+   IDEA: a real shipped iPhone app; the phone frame is the picture
+   PICTURE: one phone, 13 tappable screens; side index for presenters on wide screens
+   COLOUR and TYPE: Apayo blue #2563EB, white cards on cool grey; red only for 119/allergy, amber for cautions; Noto Sans KR
+   LAYOUT: phone centred; on phones the app fills the screen */
+:root{color-scheme:light;--blue:#2563EB;--blue2:#1D4ED8;--blueS:#EFF4FF;--ink:#0F172A;--sub:#64748B;--line:#E2E8F0;--bg:#F4F6FA;--red:#DC2626;--redS:#FEF2F2;--amb:#B45309;--ambS:#FFF7E6;--green:#15803D;--greenS:#ECFDF3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 "Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#DDE3EC;overflow-x:clip}
+[hidden]{display:none!important}
+.body>*{flex-shrink:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{min-height:100%;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:28px 16px}
+.idx{width:230px;position:sticky;top:28px;display:none}
+.idx h1{font-size:20px;line-height:1.2;margin:0 0 4px}.idx p{margin:0 0 14px;color:var(--sub);font-size:13px}
+.idx button{display:flex;gap:8px;width:100%;text-align:left;padding:7px 10px;border-radius:10px;font-size:14px}
+.idx button span{color:var(--sub);width:22px}.idx button.on{background:#fff;font-weight:700}
+.idx .grp{margin:10px 0 2px;font-size:12px;color:var(--sub)}
+@media(min-width:900px){.idx{display:block}}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:48px;border:10px solid #0B1220;position:relative;overflow:hidden;overflow:clip;box-shadow:0 30px 60px -20px rgba(15,23,42,.45)}
+@media(max-width:600px){.stage{padding:0}.phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}.status{display:none!important}}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-weight:700;font-size:14px}
+.scr{position:absolute;inset:44px 0 0 0;display:none;flex-direction:column}
+@media(max-width:600px){.scr{inset:0}}
+.scr.on{display:flex;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:8px;padding:8px 16px 10px}
+.top h2{font-size:19px;margin:0;line-height:1.25}.top small{display:block;color:var(--sub);font-size:12.5px;font-weight:400}
+.back{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.lang{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;display:flex;gap:4px;align-items:center}
+.body{flex:1;overflow-y:auto;padding:2px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:18px;padding:14px;border:1px solid var(--line)}
+.h3{font-weight:700;font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.h3 em{font-style:normal;color:var(--sub);font-weight:400;font-size:12.5px}
+.vn{color:var(--sub);font-size:13px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;min-height:40px;white-space:nowrap}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}.scrollx{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.cta{background:var(--blue);color:#fff;font-weight:700;border-radius:16px;min-height:54px;width:100%;font-size:16px;display:flex;gap:8px;align-items:center;justify-content:center}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:50px;font-weight:700;display:flex;gap:6px;align-items:center;justify-content:center;flex:1}
+.foot{padding:10px 16px 14px;display:flex;gap:8px;background:linear-gradient(transparent,var(--bg) 30%)}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:8px;background:var(--blueS);color:var(--blue2);font-weight:700;margin:2px 4px 0 0}
+.tag.g{background:#F1F5F9;color:#334155}.tag.r{background:var(--redS);color:var(--red)}
+.note{border-radius:14px;padding:11px 13px;font-size:13.5px;display:flex;gap:8px}
+.note.amb{background:var(--ambS);color:#7C2D12}.note.red{background:var(--redS);color:#7F1D1D}.note.blue{background:var(--blueS);color:#1E3A8A}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fff;padding:6px 4px 16px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--sub);min-height:44px}
+.tabs button.on{color:var(--blue);font-weight:700}
+.tabs button.on svg{fill:var(--blueS)}
+.tabs .bd{position:relative}.tabs .bd em{position:absolute;top:0;left:calc(50% + 6px);background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:700;border-radius:99px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#0F172A;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h10"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></symbol>
+<symbol id="i-hosp" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v6M9 10h6M9 21v-4h6v4"/></symbol>
+<symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0114 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 010 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="p-head" viewBox="0 0 24 24"><path d="M9 21v-3.300A7.500 7.500 0 0 1 4.500 10.800a7.500 7.500 0 0 1 15 0c0 .7.300 1.200.8 2l.9 1.500c.3.500 0 1.200-.7 1.200h-1v2a2 2 0 0 1-2 2H15V21"/><path d="M10.500 7.500l-1.200 2.300h2.600l-1.200 2.400"/></symbol>
+<symbol id="p-nose" viewBox="0 0 24 24"><path d="M10 3c0 6-4.500 8.500-4.500 12.500a3 3 0 0 0 4.500 2.600 3.500 3.500 0 0 0 4 0 3 3 0 0 0 4.500-2.600C18.500 11.500 14 9 14 3"/><path d="M9.500 15.500h.01M14.500 15.500h.01"/></symbol>
+<symbol id="p-neck" viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="3.200"/><path d="M4 21v-1.500c0-2.300 1.300-3.600 3.500-4.200l2.500-.700M20 21v-1.500c0-2.300-1.300-3.600-3.500-4.200l-2.500-.700"/><rect x="8.700" y="10.300" width="6.600" height="4" rx="1.800"/></symbol>
+<symbol id="p-chest" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="2.500"/><path d="M5.500 21v-6.500c0-3 2.400-5.500 5.500-5.500h2c3.100 0 5.500 2.500 5.500 5.500V21"/><path d="M12 18.200s-3.300-2-3.300-4.300a1.800 1.800 0 0 1 3.300-1 1.800 1.800 0 0 1 3.300 1c0 2.300-3.300 4.300-3.300 4.300z"/></symbol>
+<symbol id="p-belly" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="2.500"/><path d="M5.500 21v-6.500c0-3 2.400-5.500 5.500-5.500h2c3.100 0 5.500 2.500 5.500 5.500V21"/><circle cx="12" cy="15.500" r="2.700"/><path d="M12 15.500h.01"/></symbol>
+<symbol id="p-back" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="2.500"/><path d="M5.500 21v-6.500c0-3 2.400-5.500 5.500-5.500h2c3.100 0 5.500 2.500 5.500 5.500V21"/><path d="M12 11v10" stroke-dasharray="1.500 3"/></symbol>
+<symbol id="p-arm" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><g opacity=".35"><path d="M12 8v6"/><path d="M12 14l-3 3.500.500 4"/><path d="M12 14l3 3.500-.500 4"/></g><g stroke-width="2.800"><path d="M12 9L6.500 7 3.500 11"/><path d="M12 9l5.500-2 3 4"/></g></symbol>
+<symbol id="p-leg" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><g opacity=".35"><path d="M12 8v6"/><path d="M12 9L6.500 7 3.500 11"/><path d="M12 9l5.500-2 3 4"/></g><g stroke-width="2.800"><path d="M12 14l-3 3.500.500 4"/><path d="M12 14l3 3.500-.500 4"/></g></symbol>
+<symbol id="p-skin" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.500V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/><path d="M11 14.500h.01M14.500 15.500h.01M12.300 18h.01"/></symbol>
+<symbol id="p-fever" viewBox="0 0 24 24"><path d="M9 14.500V5a2.500 2.500 0 0 1 5 0v9.500a4.500 4.500 0 1 1-5 0z"/><path d="M11.500 9v7"/><circle cx="11.500" cy="17.500" r="1.200"/><path d="M17.500 5H20M17.500 8.500H20M17.500 12H19"/></symbol>
+<symbol id="p-chill" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.500"/><path d="M8.500 21v-6a3.500 3.500 0 0 1 7 0v6"/><path d="M4.500 10l-1.500 2 1.500 2-1.500 2 1.500 2M19.500 10l1.500 2-1.500 2 1.500 2-1.500 2"/></symbol>
+<symbol id="p-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="18" cy="12" r="1.500"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="i-throat" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.5"/><path d="M9.5 10v4a2.5 2.5 0 005 0v-4M7 21c0-3 2-5 5-5s5 2 5 5"/></symbol>
+<symbol id="i-chest" viewBox="0 0 24 24"><path d="M5 5c2 0 4 1 7 1s5-1 7-1v9c0 4-3 7-7 7s-7-3-7-7z"/><path d="M12 6v15"/></symbol>
+<symbol id="i-belly" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="7" ry="8"/><circle cx="12" cy="14" r="1"/></symbol>
+<symbol id="i-limb" viewBox="0 0 24 24"><path d="M9 3v8l-3 10M15 3v8l3 10M9 11h6"/></symbol>
+<symbol id="i-skin" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="12" cy="15" r="1"/></symbol>
+<symbol id="i-fever" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/><path d="M12 10v6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></symbol>
+</svg>
+
+<div class="stage">
+<nav class="idx" id="idx">
+<h1>아파요 프로토타입</h1>
+<p>r6 · 2026.12.04 · 초기화 기능 추가<br>화면 예시 데이터는 가상입니다.</p>
+</nav>
+
+<div class="phone" id="phone">
+<div class="status"><span class="st-time">9:41</span><span class="st-ico" aria-hidden="true">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+<svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0114 0M4 6.9a6.4 6.4 0 019 0"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1 1.5-2s-.7-1.700-1.500-2z" fill="currentColor" opacity=".45"/></svg>
+</span></div>
+
+<!-- 01 시작 설정 -->
+<style>
+.prog{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--sub)}.prog i{width:28px;height:5px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--blue)}
+.hero1{font-size:26px;line-height:1.25;font-weight:800;margin:6px 0 2px}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lgrid .chip{border-radius:12px;white-space:normal}
+.stay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stay button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:left;min-height:56px}
+.stay button b{display:block;font-size:14px}.stay button small{color:var(--sub);font-size:12px}
+.stay button.on{border:2px solid var(--blue);background:var(--blueS)}
+.rec{background:var(--blue);color:#fff;border-radius:18px;padding:14px}
+.rec b{font-size:16px;display:block}.rec p{margin:4px 0 10px;font-size:13.5px;opacity:.9}
+.rec .row button{background:#fff;color:var(--blue2);border-radius:12px;padding:9px 14px;font-weight:700;min-height:42px}
+.rec .row button.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+</style>
+<section class="scr" id="s01" data-t="01 시작 설정" data-g="공통">
+ <div class="top"><div class="prog"><i class="on"></i><i></i> 1 / 2 처음 설정</div><button class="lang"><svg class="i" style="width:16px;height:16px"><use href="#i-globe"/></svg>한국어</button></div>
+ <div class="body">
+  <div><div class="hero1">아파요에<br>오신 걸 환영해요</div><div class="vn">Chào mừng bạn đến với Apayo</div></div>
+  <div><div class="h3">내 언어 <em>통역·번역 기준 · 화면 언어도 같이 바뀌어요</em></div>
+   <div class="lgrid" data-one>
+    <button class="chip on">Tiếng Việt</button><button class="chip">English</button><button class="chip">中文</button>
+    <button class="chip">Монгол</button><button class="chip">O‘zbek</button><button class="chip">+ 더 보기</button></div></div>
+  <div><div class="h3">한국에 어떻게 머무르고 있나요? <em>비자를 몰라도 괜찮아요</em></div>
+   <div class="stay" id="stay">
+    <button class="on" data-k="a"><b>유학·어학연수</b><small>D-2 · D-4</small></button>
+    <button data-k="b"><b>일하러 왔어요</b><small>E-9 · E-7 등</small></button>
+    <button data-k="b2"><b>결혼이민</b><small>F-6</small></button>
+    <button data-k="c"><b>영주·동포</b><small>F-5 · F-4</small></button>
+    <button data-k="d"><b>구직·기타 장기</b><small>D-10 등</small></button>
+    <button data-k="e"><b>여행·단기</b><small>B · C</small></button>
+   </div></div>
+  <div class="rec" id="rec"><b id="recT">국민건강보험 가입 대상이에요</b><p id="recP">외국인등록을 하면 바로 적용돼요. 병원·약국에서 외국인등록증만 보여 주면 돼요.</p>
+   <div class="row"><button data-go="s02">맞아요</button><button class="alt" data-toast="보험 종류를 직접 고를 수 있어요 (프로토타입에서는 생략)">다르게 선택</button></div></div>
+  <div class="vn" style="text-align:center">알레르기·복용약은 나중에 <b>마이</b>에서 입력해도 돼요</div>
+ </div>
+ <div class="foot"><button class="cta" data-go="s02">시작하기</button></div>
+</section>
+
+<!-- 02 홈 -->
+<style>
+.sos{margin-left:auto;background:var(--red);color:#fff;font-weight:800;border-radius:99px;padding:6px 12px;font-size:13px;min-height:34px}
+.big.compact h3{font-size:18px}.big.compact .s{display:none}.big.compact{padding:12px 14px}.big.compact .w{min-height:44px}.big.compact .m{width:44px;height:44px}
+.medsoon{display:flex;gap:12px;align-items:center}.took{background:var(--green);color:#fff;font-weight:700;border-radius:12px;padding:10px 12px;white-space:nowrap;min-height:44px}
+.logo{color:var(--blue);font-size:24px;font-weight:800}.logo small{display:inline;color:var(--sub);font-size:13px;font-weight:700;margin-left:4px}
+.sosbar{background:var(--redS);color:#B91C1C;font-weight:800;font-size:16px;border-radius:16px;min-height:54px;width:100%;display:flex;gap:8px;align-items:center;justify-content:center}
+.medin{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--greenS);border-radius:12px;padding:10px 12px}
+.medin b{display:block;color:#14532D}.medin small{color:#166534;font-size:12.5px}
+.stp .skip i{border-style:dashed;color:#94A3B8}.stp .skip i::before{content:"–";font-size:14px}.stp .skip i{font-size:0}
+.scr.empty .body>*:not(.emp):not(.keep){display:none}.scr.empty .foot,.scr.empty .top small{display:none}.scr:not(.empty) .emp{display:none}
+.emp{background:#fff;border:1px dashed #BFD3FE;border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.emp .ic{width:56px;height:56px;border-radius:18px;background:var(--blueS);color:var(--blue);display:grid;place-items:center}
+.emp b{font-size:17px}.emp p{margin:0;color:var(--sub);font-size:13.5px}
+.big .hi{font-size:13px;opacity:.85;margin-bottom:4px}.big.compact .hi{display:none}
+.jour .hd{align-items:center;font-size:15px}.jour .more{color:var(--blue2);font-weight:700;font-size:13.5px;min-height:36px}
+.stp{display:flex;margin:10px 0 8px;position:relative}
+.stp div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub);position:relative}
+.stp div::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:#E2E8F0;z-index:0}
+.stp div:first-child::before{display:none}.stp div.done::before,.stp div.now::before{background:var(--blue)}
+.stp i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #CBD5E1;font-size:13px;font-weight:700;z-index:1}
+.stp .done i{background:var(--blue);border-color:var(--blue);color:#fff}.stp .done i::before{content:"✓"}.stp .done i{font-size:0}.stp .done i::before{font-size:14px}
+.stp .now i{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--blueS)}.stp .now span{color:var(--ink);font-weight:700}
+.now2{background:var(--blueS);border-radius:12px;padding:9px 12px;font-size:13.5px;color:#1E3A8A;font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feat button{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:112px}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--blueS);color:var(--blue);display:grid;place-items:center;margin-bottom:8px}
+.feat b{font-size:16px;line-height:1.3}.feat small{color:var(--sub);font-size:12.5px}
+.greet{font-size:20px;font-weight:800;line-height:1.3;margin-top:-4px}.greet small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.jour{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:14px}
+.jour .hd{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)}
+.jour .hd b{color:var(--ink);font-size:14.5px}
+.dots{display:flex;gap:4px;margin:10px 0}.dots i{flex:1;height:6px;border-radius:9px;background:#E2E8F0}.dots i.done{background:#93B4F8}.dots i.now{background:var(--blue)}
+.nx{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blueS);border-radius:14px;padding:10px 12px;width:100%;text-align:left}
+.nx b{display:block;font-size:15px;color:#1E3A8A}.nx small{color:#3B5BA9;font-size:12.5px}
+.nx .go{background:var(--blue);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.medsoon{background:var(--greenS);border:1px solid #BBF7D0;border-radius:18px;padding:12px 14px;width:100%;text-align:left}
+.medsoon .ic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--green);display:grid;place-items:center;flex:none}
+.medsoon b{display:block}.medsoon small{color:#166534;font-size:12.5px}
+.big{border-radius:22px;padding:16px;color:#fff;background:var(--blue)}
+.big h3{margin:0 0 2px;font-size:24px;line-height:1.25}.big .s{opacity:.88;font-size:13px;margin-bottom:12px}
+.big .row{flex-wrap:nowrap}.big .w{background:#fff;color:var(--blue2);font-weight:700;border-radius:14px;min-height:52px;flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px}
+.big .m{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border-radius:20px;padding:14px;text-align:left;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tile .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.tile b{display:block;font-size:16px;line-height:1.3}.tile small{font-size:12.5px}
+.tile.t1{background:#1E3A8A;color:#fff}.tile.t1 .ic{background:rgba(255,255,255,.15)}.tile.t1 small{color:#C7D7FE}
+.tile.t2{background:#fff;border:1px solid var(--line)}.tile.t2 .ic{background:var(--blueS);color:var(--blue)}.tile.t2 small{color:var(--sub)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;text-align:left;min-height:60px}
+.mini .ic{width:38px;height:38px;border-radius:12px;background:var(--blueS);color:var(--blue);display:grid;place-items:center;flex:none}
+.mini b{display:block;font-size:14px}.mini small{color:var(--sub);font-size:12px}
+.mini.red{background:var(--redS);border-color:#FECACA}.mini.red .ic{background:#fff;color:var(--red)}
+</style>
+<section class="scr" id="s02" data-t="02 홈" data-g="공통" data-tab="0">
+ <div class="top"><h2 class="logo">Apayo <small>아파요</small></h2>
+  <button class="lang" data-sheet="shLang"><svg class="i" style="width:16px;height:16px"><use href="#i-globe"/></svg>한국어 ▾</button></div>
+ <div class="body">
+  <div class="big" id="hero"><div class="hi">Linh님, 안녕하세요</div><h3>어디가 아프세요?</h3><div class="s">증상을 말하면 맞는 진료과와<br>보험 되는 가까운 병원을 찾아드려요</div>
+   <div class="row"><button class="w" data-go="s03">증상으로 병원 찾기 ›</button><button class="m" data-go="s03" data-voice aria-label="음성으로 말하기"><svg class="i"><use href="#i-mic"/></svg></button></div></div>
+  <div class="jour" id="jour" hidden>
+   <div class="hd"><b id="jTitle">진행 중인 진료 여정</b><button class="more" id="jNext">이어서 하기</button></div>
+   <div class="stp" id="jSteps"><div><i>1</i><span>증상 확인</span></div><div><i>2</i><span>병원 진료</span></div><div><i>3</i><span>약국</span></div><div><i>4</i><span>복약</span></div></div>
+   <div class="now2" id="jTxt">처방전 들고 약국 가기 · 2일 남음</div>
+   <div class="medin" id="medsoon" hidden><span><b id="mdT">다음 약 · 점심 13:30</b><small>3종 · 밥 먹고 30분 뒤</small></span><button class="took" id="took">먹었어요</button></div>
+   <div id="jQ" hidden class="now2">좋아졌나요? 3일 뒤에도 열이 나면 다시 진료받으세요.</div>
+   <div class="row" id="jDone" hidden style="margin-top:8px;flex-wrap:nowrap"><button class="ghost" id="jOk">다 나았어요</button><button class="ghost" data-go="s05">아직 아파요</button></div>
+  </div>
+  <div class="feat">
+   <button data-go="s06" data-pane0><span class="ic"><svg class="i"><use href="#i-card"/></svg></span><b>진료 카드</b><small>의사에게 보여주기</small></button>
+   <button data-int><span class="ic"><svg class="i"><use href="#i-mic"/></svg></span><b>AI 실시간 통역</b><small>진료실에서 바로</small></button>
+   <button data-go="s11" data-mode="auto"><span class="ic"><svg class="i"><use href="#i-cam"/></svg></span><b>처방전·약봉투</b><small>찍으면 번역</small></button>
+   <button data-go="s10"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><b>약국 찾기</b><small>지금 여는 약국</small></button>
+  </div>
+  <button class="sosbar" data-sheet="sh119"><svg class="i"><use href="#i-phone"/></svg>응급 상황 119 전화</button>
+ </div>
+</section>
+
+<!-- 03 증상 체크 -->
+<style>
+.voice{display:flex;gap:12px;align-items:center;background:#fff;border:2px dashed #BFD3FE;border-radius:18px;padding:12px 14px;text-align:left;width:100%}
+.voice .m{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.voice b{display:block}.voice small{color:var(--sub);font-size:12.5px}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.parts button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;min-height:72px}
+.parts button svg{width:26px;height:26px;color:var(--sub)}
+.parts button.on{border:2px solid var(--blue);background:var(--blueS);font-weight:700}.parts button.on svg{color:var(--blue)}
+.seg{display:flex;background:#E8EDF5;border-radius:12px;padding:3px}
+.seg button{flex:1;border-radius:10px;min-height:40px;font-size:14px}.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pain button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;font-size:12px;min-height:64px}
+.pain button i{font-style:normal;font-size:15px;font-weight:800}
+.pain button.on{border:2px solid var(--blue);background:var(--blueS)}
+.face{width:26px;height:26px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px}
+</style>
+<section class="scr" id="s03" data-t="03 증상 체크" data-g="① 병원 찾기">
+ <div class="top"><button class="back" data-go="s02" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>어디가 아프세요?<small>여러 개 골라도 돼요</small></h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <button class="voice" data-toast="🎙 듣는 중… “Tôi bị đau họng và sốt từ hôm qua” → 목·열·어제로 정리했어요"><span class="m"><svg class="i"><use href="#i-mic"/></svg></span><span><b>Tiếng Việt로 말하기</b><small>말하면 아래 항목이 자동으로 골라져요 · Nói bằng tiếng Việt</small></span></button>
+  <div class="parts" data-multi>
+   <button aria-pressed="false"><svg class="i"><use href="#p-head"/></svg>머리</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-nose"/></svg>코</button>
+   <button class="on" aria-pressed="true"><svg class="i"><use href="#p-neck"/></svg>목</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-chest"/></svg>가슴</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-belly"/></svg>배</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-back"/></svg>허리·등</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-arm"/></svg>팔</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-leg"/></svg>다리</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-skin"/></svg>피부</button>
+   <button class="on" aria-pressed="true"><svg class="i"><use href="#p-fever"/></svg>열</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-chill"/></svg>오한·몸살</button>
+   <button aria-pressed="false"><svg class="i"><use href="#p-more"/></svg>기타</button></div>
+  <div><div class="h3">어떤 증상인가요?</div><div class="row" data-multi>
+   <button class="chip on">목이 아파요</button><button class="chip on">열이 나요</button><button class="chip">기침</button><button class="chip">삼키기 힘들어요</button><button class="chip">콧물</button></div></div>
+  <div><div class="h3">언제부터 아팠나요?</div><div class="seg" data-one><button>오늘</button><button class="on">어제</button><button>2~3일</button><button>1주 이상</button></div></div>
+  <div><div class="h3">얼마나 아파요? <em id="painL">3 · 보통</em></div>
+   <div class="pain" data-one id="pain">
+    <button data-l="1 · 조금"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#16A34A" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8 15c2 3 8 3 10 0"/><circle cx="9.5" cy="10" r=".8"/><circle cx="16.5" cy="10" r=".8"/></svg><i>1</i></button>
+    <button data-l="2 · 약간"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#65A30D" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8.5 16c2 1.5 7 1.5 9 0"/><circle cx="9.5" cy="10" r=".8"/><circle cx="16.5" cy="10" r=".8"/></svg><i>2</i></button>
+    <button class="on" data-l="3 · 보통"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#CA8A04" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8.5 16.5h9"/><circle cx="9.5" cy="10" r=".8"/><circle cx="16.5" cy="10" r=".8"/></svg><i>3</i></button>
+    <button data-l="4 · 많이"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#EA580C" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8.5 18c2-2 7-2 9 0"/><circle cx="9.5" cy="10" r=".8"/><circle cx="16.5" cy="10" r=".8"/></svg><i>4</i></button>
+    <button data-l="5 · 참기 힘듦"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8 19c2-3 8-3 10 0M8 9l3 1.5M18 9l-3 1.5"/></svg><i>5</i></button></div>
+   <div class="ends"><span>조금 · Hơi đau</span><span>참기 힘듦 · Rất đau</span></div></div>
+  <div class="note red" id="redflag" hidden><svg class="i"><use href="#i-warn"/></svg><span>많이 아프면 기다리지 마세요. 숨쉬기 힘들거나 39℃ 이상이면 <b>119</b>에 전화하세요.</span></div>
+ </div>
+ <div class="foot"><button class="cta" data-go="s04">맞는 병원 찾기</button></div>
+</section>
+
+<!-- 04 병원 추천 -->
+<style>
+.scr .or{display:none}.scr.root .or{display:flex}.scr.root h2 .or,.scr.root small.or{display:block}.scr.root .of{display:none}
+.ai{background:#1E3A8A;color:#fff;border-radius:18px;padding:14px}
+.ai .k{font-size:12px;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 7px}
+.ai h3{margin:6px 0 2px;font-size:24px}.ai p{margin:6px 0 0;font-size:12.5px;opacity:.85}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:13.5px;min-height:38px;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.filt{display:flex;gap:6px}.filt .fchip{flex:1 1 auto;justify-content:center;padding:7px 8px;font-size:13.5px}
+.fchip.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+.fchip.on{background:var(--blueS);border-color:#BFD3FE;color:var(--blue2);font-weight:700}
+.sortbar{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+.sortbar select{font:inherit;border:0;background:none;font-weight:700}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;width:100%}
+.hcard.best{border:2px solid var(--blue)}
+.hcard .t{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:16px}
+.hcard .t span{color:var(--green);font-size:13px;white-space:nowrap}.hcard .t span.x{color:var(--amb)}
+.hcard .m{color:var(--sub);font-size:13px;margin:2px 0 6px}
+.hcard .k{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.star{color:#F59E0B}
+.map{height:250px;border-radius:18px;background:#E7EEF8;position:relative;overflow:hidden;border:1px solid var(--line)}
+</style>
+<section class="scr" id="s04" data-t="04 병원 추천" data-g="① 병원 찾기" data-tab="1">
+ <div class="top"><button class="back" data-go="s03" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2><span class="of">맞는 병원</span><span class="or">내 주변</span><small class="of">목 통증 · 열 · 어제부터</small><small class="or">지금 위치 기준 · 성동구</small></h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <div class="seg or" id="hpSeg"><button class="on">병원</button><button data-go="s10">약국</button></div>
+  <button class="nx or" data-go="s03"><span><small>어느 과로 가야 할지 모르겠다면</small><b>증상으로 찾기</b></span><span class="go">시작</span></button>
+  <div class="ai of"><span class="k">AI 추천 진료과</span><h3>이비인후과</h3><div style="font-size:13px;opacity:.9">Tai Mũi Họng · 또는 내과</div><p>진단이 아닌 안내예요. 숨쉬기 힘들거나 39℃ 이상이면 바로 119.</p></div>
+  <div class="filt" data-multi role="group" aria-label="필터">
+   <button class="fchip on" aria-pressed="true">진료 중</button><button class="fchip on" aria-pressed="true">보험 적용</button><button class="fchip on" aria-pressed="true">외국어 대응</button><button class="fchip on" aria-pressed="true">가까운 순</button></div>
+  <div class="sortbar"><span><b>3곳</b> <span class="vn">· 조건에 맞는 병원</span></span>
+   <div class="seg" style="width:130px" data-one id="viewSeg"><button class="on" data-v="list">목록</button><button data-v="map">지도</button></div></div>
+  <div id="hlist" style="display:flex;flex-direction:column;gap:10px">
+   <button class="hcard best" data-go="s05"><div class="t">가온이비인후과의원 <span>● 진료 중</span></div>
+    <div class="m">이비인후과 · 450m 도보 6분 · 대기 약 15분</div>
+    <span class="star">★</span> <b>4.8</b> <span class="vn">외국인 후기 46</span>
+    <div><span class="tag">건강보험</span><span class="tag">앱 통역 OK</span><span class="tag g">영어 진료</span></div>
+    <div class="k"><span class="vn">예상 내 부담</span><b>약 5천~8천 원</b></div></button>
+   <button class="hcard" data-go="s05"><div class="t">해온내과의원 <span>● 진료 중</span></div>
+    <div class="m">내과 · 700m 도보 9분 · 대기 약 30분</div>
+    <span class="star">★</span> <b>4.5</b> <span class="vn">외국인 후기 21</span>
+    <div><span class="tag">건강보험</span><span class="tag">앱 통역 OK</span></div>
+    <div class="k"><span class="vn">예상 내 부담</span><b>약 4천~7천 원</b></div></button>
+   <button class="hcard" data-go="s05"><div class="t">수정이비인후과의원 <span class="x">18:30 마감</span></div>
+    <div class="m">이비인후과 · 1.1km 버스 7분 · 대기 약 10분</div>
+    <span class="star">★</span> <b>4.3</b> <span class="vn">외국인 후기 9</span>
+    <div><span class="tag">건강보험</span><span class="tag g">중국어 진료</span></div>
+    <div class="k"><span class="vn">예상 내 부담</span><b>약 5천~8천 원</b></div></button>
+  </div>
+  <div class="map" id="hmap" hidden><div class="mapin" id="mapin"><svg viewBox="0 0 362 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" font-family="inherit" role="img" aria-label="내 주변 병원 지도">
+<rect width="362" height="360" fill="#EEF1F5"/>
+<path d="M276-10H372V44L284 50Z" fill="#D3ECD8"/>
+<path d="M-10 296C50 286 120 312 210 370H-10Z" fill="#C6DFF5"/>
+<path d="M-10 284C50 274 124 300 226 370" fill="none" stroke="#DDE9D6" stroke-width="9"/>
+<g fill="#E0E5ED">
+<rect x="8" y="8" width="34" height="22" rx="3"/><rect x="48" y="10" width="30" height="40" rx="3"/><rect x="10" y="36" width="30" height="18" rx="3"/>
+<rect x="116" y="8" width="44" height="26" rx="3"/><rect x="170" y="6" width="26" height="40" rx="3"/><rect x="204" y="10" width="34" height="24" rx="3"/><rect x="118" y="40" width="40" height="12" rx="3"/>
+<rect x="10" y="84" width="28" height="26" rx="3"/><rect x="46" y="82" width="36" height="18" rx="3"/><rect x="48" y="106" width="32" height="34" rx="3"/><rect x="10" y="128" width="30" height="22" rx="3"/>
+<rect x="116" y="78" width="40" height="30" rx="3"/><rect x="118" y="114" width="20" height="28" rx="3"/><rect x="144" y="114" width="18" height="26" rx="3"/>
+<rect x="186" y="74" width="20" height="16" rx="3"/><rect x="214" y="112" width="26" height="26" rx="3"/><rect x="186" y="118" width="20" height="22" rx="3"/>
+<rect x="276" y="66" width="38" height="22" rx="3"/><rect x="322" y="62" width="32" height="28" rx="3"/><rect x="278" y="106" width="60" height="22" rx="3"/>
+<rect x="10" y="184" width="34" height="26" rx="3"/><rect x="52" y="182" width="30" height="20" rx="3"/><rect x="10" y="218" width="26" height="26" rx="3"/>
+<rect x="118" y="176" width="24" height="34" rx="3"/><rect x="150" y="210" width="22" height="12" rx="3"/><rect x="198" y="170" width="42" height="24" rx="3"/><rect x="200" y="200" width="24" height="20" rx="3"/>
+<rect x="118" y="240" width="52" height="26" rx="3"/><rect x="198" y="236" width="44" height="34" rx="3"/><rect x="278" y="158" width="30" height="24" rx="3"/><rect x="316" y="160" width="38" height="18" rx="3"/>
+<rect x="280" y="250" width="34" height="30" rx="3"/><rect x="322" y="246" width="32" height="40" rx="3"/><rect x="278" y="296" width="70" height="24" rx="3"/><rect x="232" y="290" width="20" height="30" rx="3"/>
+</g>
+<rect x="276" y="104" width="64" height="26" rx="4" fill="#DCD9F0"/>
+<g fill="none" stroke-linecap="round">
+<g stroke="#D5DBE5"><path d="M-10 262L98 254M104 230L256 220M262 100L372 94M262 240L372 232M176 60L180 152M184 160L190 290M20 118H96M44 160L46 250" stroke-width="7"/>
+<path d="M-10 70L372 54M92-10L106 300" stroke-width="12"/><path d="M250-10L264 370" stroke-width="16"/><path d="M-10 170L372 140" stroke-width="20"/></g>
+<g stroke="#fff"><path d="M-10 262L98 254M104 230L256 220M262 100L372 94M262 240L372 232M176 60L180 152M184 160L190 290M20 118H96M44 160L46 250" stroke-width="5"/>
+<path d="M-10 70L372 54M92-10L106 300" stroke-width="10"/><path d="M250-10L264 370" stroke-width="14"/></g>
+<path d="M-10 170L372 140" stroke="#FFF3C4" stroke-width="18"/>
+<path d="M-10 170L372 140" stroke="#22A45D" stroke-width="2.500" stroke-dasharray="7 5" opacity=".7"/>
+</g>
+<g font-size="9" fill="#8A94A6" font-weight="500">
+<text x="14" y="166" transform="rotate(-4.500 14 166)" fill="#9A7B1F">왕십리로</text>
+<text x="300" y="54" transform="rotate(-2.500 300 54)">마장로</text>
+<text transform="translate(254 318) rotate(88)">고산자로</text>
+<text transform="translate(96 282) rotate(87)">무학로</text>
+<text x="300" y="26" fill="#3F8F57">근린공원</text>
+<text x="34" y="330" fill="#5B8DBD" transform="rotate(14 34 330)">청계천</text>
+<text x="284" y="121" fill="#6B62A8">성동구청</text>
+</g>
+<g font-size="9" fill="#6B7586">
+<circle cx="130" cy="126" r="3" fill="#F59E0B"/><text x="136" y="129">편의점</text>
+<circle cx="18" cy="176" r="3" fill="#B45309"/><text x="24" y="179">카페</text>
+<circle cx="210" cy="182" r="3" fill="#64748B"/><text x="216" y="185">은행</text>
+<circle cx="298" cy="170" r="3" fill="#F59E0B"/><text x="304" y="173">마트</text>
+<g transform="translate(226 124)"><rect x="-6" y="-6" width="12" height="12" rx="3" fill="#16A34A"/><path d="M0-3.500v7M-3.500 0h7" stroke="#fff" stroke-width="2"/></g><text x="235" y="134" fill="#15803D" font-weight="700">가온약국</text>
+</g>
+<g transform="translate(257 146)"><rect x="-37" y="-9" width="62" height="18" rx="9" fill="#fff" stroke="#22A45D" stroke-width="1.500"/><circle cx="-27" cy="0" r="6.500" fill="#22A45D"/><text x="-27" y="3.500" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">2</text><text x="-17" y="3.500" font-size="9.500" font-weight="700" fill="#0F172A">왕십리역</text></g>
+<path d="M150 204L151 160 178 157 176 100 204 98" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/>
+<circle cx="150" cy="204" r="20" fill="#2563EB" opacity=".14"/><circle cx="150" cy="204" r="7.500" fill="#2563EB" stroke="#fff" stroke-width="3.500"/>
+<text x="150" y="238" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle" stroke="#EEF1F5" stroke-width="3" paint-order="stroke">내 위치</text>
+<g data-go="s05" style="cursor:pointer">
+<g transform="translate(64 216)"><path d="M-9-12c0-12 18-12 18 0 0 9-9 17-9 17s-9-8-9-17z" fill="#64748B" stroke="#fff" stroke-width="2"/><path d="M0-16v8M-4-12h8" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>
+<rect x="-44" y="9" width="88" height="30" rx="8" fill="#fff" stroke="#CBD5E1"/><text y="21" font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">해온내과 · 9분</text><text y="33" font-size="9.500" font-weight="700" fill="#475569" text-anchor="middle" class="mp" data-h="1">약 4천~7천 원</text></g>
+<g transform="translate(322 214)"><path d="M-9-12c0-12 18-12 18 0 0 9-9 17-9 17s-9-8-9-17z" fill="#64748B" stroke="#fff" stroke-width="2"/><path d="M0-16v8M-4-12h8" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>
+<rect x="-50" y="9" width="84" height="30" rx="8" fill="#fff" stroke="#CBD5E1"/><text x="-8" y="21" font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">수정이비인후과</text><text x="-8" y="33" font-size="9.500" font-weight="700" fill="#475569" text-anchor="middle" class="mp" data-h="2">약 5천~8천 원</text></g>
+<g transform="translate(204 98)"><rect x="-58" y="-76" width="116" height="38" rx="10" fill="#fff" stroke="#2563EB" stroke-width="2"/><path d="M-6-39h12l-6 7z" fill="#fff" stroke="#2563EB" stroke-width="2"/><path d="M-7-40h14" stroke="#fff" stroke-width="3"/>
+<text y="-60" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">가온이비인후과 · 6분</text><text y="-46" font-size="10.500" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mp" data-h="0">약 5천~8천 원</text>
+<path d="M-11-14c0-15 22-15 22 0 0 11-11 20-11 20s-11-9-11-20z" fill="#2563EB" stroke="#fff" stroke-width="2.500"/><path d="M0-19v10M-5-14h10" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/></g>
+</g>
+<g transform="translate(14 22)"><rect x="-4" y="-12" width="58" height="18" rx="5" fill="#fff" opacity=".85"/><path d="M0-3v5h40v-5" fill="none" stroke="#475569" stroke-width="1.500"/><text x="44" y="2" font-size="8.500" fill="#475569" text-anchor="end" dx="8">100m</text></g>
+</svg></div>
+<div class="mapctl"><button id="mapZi" aria-label="확대">＋</button><button id="mapZo" aria-label="축소">－</button></div>
+<button class="maploc" id="mapLoc" aria-label="내 위치"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<button class="mapcard" data-go="s05"><span><b>가온이비인후과의원</b><small>450m · 도보 6분 · 대기 약 15분</small></span><span class="mc-p"><small class="mc-l">건강보험 적용</small><b class="mp" data-h="0">약 5천~8천 원</b></span></button>
+</div>
+ </div>
+</section>
+
+<!-- 05 병원 정보 -->
+<style>
+.why{display:flex;flex-wrap:wrap;gap:6px}.why span{background:var(--greenS);color:var(--green);font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:99px}
+.cost{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.cost div{border-radius:14px;padding:10px 12px;background:#F8FAFC;border:1px solid var(--line)}
+.cost .mine{background:var(--blueS);border:2px solid var(--blue)}
+.cost small{display:block;font-size:12px;color:var(--sub)}.cost b{font-size:18px}.cost .o b{font-size:15px;color:var(--sub)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.kv div{background:#F8FAFC;border-radius:12px;padding:8px 4px}.kv small{display:block;color:var(--sub);font-size:11.5px}.kv b{font-size:14px}
+details.card summary{font-weight:700;list-style:none;display:flex;justify-content:space-between;cursor:pointer}
+details.card summary::after{content:"＋";color:var(--sub)}details[open].card summary::after{content:"－"}
+.chk{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.chk i{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.chk.on i{background:var(--blue);border-color:var(--blue);color:#fff}.chk.on i::after{content:"✓";font-style:normal;font-size:13px;font-weight:800}
+.flow{display:flex;align-items:center;gap:4px;font-size:12.5px;flex-wrap:wrap;margin-top:8px}.flow span{background:var(--blueS);color:var(--blue2);border-radius:8px;padding:4px 8px;font-weight:700}
+</style>
+<section class="scr" id="s05" data-t="05 병원 정보·방문 준비" data-g="① 병원 찾기" data-tab="1">
+ <div class="top"><button class="back" data-go="s04" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>가온이비인후과의원<small style="color:var(--green)">● 진료 중 · 09:00–18:30</small></h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <div class="card"><div class="h3">나에게 맞는 이유</div><div class="why"><span>✓ 목·열 → 이비인후과</span><span>✓ 건강보험</span><span>✓ Tiếng Việt 앱 통역</span><span>✓ 지금 진료 중</span></div></div>
+  <div class="card"><div class="h3">예상 진료비 <em>의원 첫 진료 기준</em></div>
+   <div class="cost"><div class="mine"><small>내 조건 · 건강보험 있음</small><b>약 5천~8천 원</b></div><div class="o"><small>보험 없을 때</small><b>약 2만~3만 원</b></div></div>
+   <div class="vn" style="margin-top:6px">약값은 약국에서 따로 내요 · Tiền thuốc trả riêng ở nhà thuốc</div></div>
+  <div class="card"><div class="h3"><span><span class="star">★</span> 4.8 외국인 후기 46개</span><em>전체 312</em></div><div style="font-size:14px">“Bác sĩ nói chậm, giải thích kỹ. Dùng app phiên dịch không sao.”</div><div class="vn">“의사가 천천히, 자세히 설명해 줬어요. 통역 앱도 괜찮았어요.” · Thu, 베트남</div></div>
+  <div class="kv"><div><small>거리</small><b>450m</b></div><div><small>도보</small><b>6분</b></div><div><small>지금 대기</small><b>약 15분</b></div></div>
+  <details class="card" open><summary>가져갈 것 2 / 3</summary>
+   <div class="chk on" data-toggle><i></i>외국인등록증 (ARC)</div>
+   <div class="chk on" data-toggle><i></i>건강보험 · 등록증으로 자동 확인돼요</div>
+   <div class="chk" data-toggle><i></i>결제 수단 · 카드나 현금, 진료 후에 내요</div></details>
+  <details class="card"><summary>한국 병원은 이렇게 진행돼요</summary>
+   <div class="flow"><span>1 접수</span>›<span>2 진료</span>›<span>3 수납·처방전</span>›<span>4 약국</span></div>
+   <div class="vn" style="margin-top:6px">약은 병원이 아니라 근처 약국에서 받아요.</div></details>
+ </div>
+ <div class="foot"><button class="ghost" data-toast="지도 앱으로 길찾기를 열어요"><svg class="i"><use href="#i-pin"/></svg>길찾기</button><button class="cta" style="flex:1.4" data-go="s06">진료 카드 준비</button></div>
+</section>
+
+<!-- 06 진료 카드 -->
+<style>
+.pane{display:none;flex-direction:column;gap:12px}.pane.on{display:flex}
+.kcard{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:16px}
+.kcard .lab{display:inline-block;background:var(--blue);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px}
+.kcard .say{font-size:24px;font-weight:800;line-height:1.35;margin:8px 0 4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.grid2 small{display:block;color:var(--sub);font-size:11.5px}.grid2 b{font-size:14px}
+.phr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #F1F5F9;text-align:left;width:100%}
+.phr:last-child{border:0}.phr b{display:block;font-size:14.5px}.phr small{color:var(--sub);font-size:12.5px}
+.phr .sp{width:38px;height:38px;border-radius:50%;background:var(--blueS);color:var(--blue);display:grid;place-items:center;flex:none}
+.allergy{background:var(--redS);border:1px solid #FECACA;color:#991B1B;border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;font-weight:700}
+.sq{width:54px;height:54px;flex:none;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+</style>
+<section class="scr" id="s06" data-t="06 진료 카드" data-g="② 진료실 언어 지원" data-tab="2">
+ <div class="top"><button class="back" data-go="s05" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>진료 카드<small>화면을 직원·의사에게 보여 주세요</small></h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <button class="nx" id="symBan" data-go="s03" data-ret="s06"><span><small>증상을 아직 안 적었어요</small><b>증상 1분 입력하기</b></span><span class="go">입력</span></button>
+  <div class="seg" data-one data-pane="cardP"><button class="on" data-p="0">접수처에서</button><button data-p="1">진료실에서</button></div>
+  <div id="cardP">
+  <div class="pane on">
+   <div class="kcard"><span class="lab">접수처 직원에게</span><div class="say">처음 왔어요.<br>접수하고 싶어요.</div><div class="vn">Tôi đến lần đầu. Tôi muốn đăng ký khám.</div>
+    <div class="grid2"><div><small>이름</small><b>NGUYEN THI LINH</b></div><div><small>생년월일</small><b>2002. 03. 15</b></div><div><small>보험</small><b>국민건강보험</b></div><div><small>증상</small><b>목 통증 · 열</b></div></div></div>
+   <div class="card"><div class="h3">접수처에서 자주 듣는 말 <em>누르면 들려줘요</em></div>
+    <button class="phr" data-toast="🔊 처음 오셨어요?"><span><b>“처음 오셨어요?”</b><small>Bạn đến lần đầu à?</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button>
+    <button class="phr" data-toast="🔊 신분증 보여주세요"><span><b>“신분증 보여주세요.”</b><small>Cho tôi xem thẻ người nước ngoài.</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button>
+    <button class="phr" data-toast="🔊 앉아서 기다려 주세요"><span><b>“앉아서 기다려 주세요.”</b><small>Mời bạn ngồi chờ.</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button></div>
+  </div>
+  <div class="pane">
+   <div class="kcard"><span class="lab">의사 선생님께</span><div class="say">어제부터 목이 아프고<br>열이 나요.</div><div class="vn">Tôi bị đau họng và sốt từ hôm qua.</div>
+    <div class="grid2"><div><small>시작</small><b>어제 (11/25)</b></div><div><small>통증</small><b>3 / 5 · 보통</b></div><div><small>복용 중인 약</small><b>없음</b></div><div><small>체온</small><b>어젯밤 38℃</b></div></div></div>
+   <div class="allergy"><svg class="i"><use href="#i-warn"/></svg>약 알레르기 · 페니실린 계열 항생제</div>
+   <div class="card"><div class="h3">자주 쓰는 문장</div><div class="row">
+    <button class="chip" data-toast="🔊 천천히 말씀해 주세요">천천히 말씀해 주세요</button><button class="chip" data-toast="🔊 통역 앱을 써도 될까요?">통역 앱을 써도 될까요?</button><button class="chip" data-toast="🔊 다시 말씀해 주세요">다시 말씀해 주세요</button></div></div>
+  </div></div>
+ </div>
+ <div class="foot"><button class="sq" aria-label="전체 화면" data-toast="전체 화면으로 크게 보여 줘요"><svg class="i"><use href="#i-full"/></svg></button><button class="sq" aria-label="소리로 듣기" data-toast="🔊 한국어로 읽어 줘요"><svg class="i"><use href="#i-sound"/></svg></button><button class="cta" style="flex:1" id="startInt" data-go="s07"><svg class="i"><use href="#i-mic"/></svg>통역 시작</button></div>
+</section>
+
+<!-- 07 의사 동의 -->
+<style>
+.consent{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:20px}
+.consent .ask{font-size:30px;font-weight:800;line-height:1.3}
+.consent ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.consent li{display:flex;gap:10px;align-items:flex-start;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.consent li svg{color:var(--blue)}
+.forme{background:var(--ambS);color:#7C2D12;border-radius:12px;padding:9px 12px;font-size:13.5px}
+</style>
+<section class="scr" id="s07" data-t="07 의사 동의" data-g="② 진료실 언어 지원">
+ <div class="top"><button class="back" data-go="s06" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>통역 전에</h2></div>
+ <div class="consent">
+  <div class="forme">Đưa màn hình này cho bác sĩ · 이 화면을 의사에게 보여 주세요</div>
+  <div class="ask">선생님,<br>AI 통역 앱을<br>써도 될까요?</div>
+  <ul><li><svg class="i"><use href="#i-lock"/></svg><span>음성은 <b>저장되지 않고</b> 번역에만 쓰여요.</span></li>
+   <li><svg class="i"><use href="#i-mic"/></svg><span>버튼을 누를 때만 들어요. 누가 말하는지 표시돼요.</span></li>
+   <li><svg class="i"><use href="#i-check"/></svg><span>번역 내용은 환자 휴대폰에만 남아요.</span></li></ul>
+ </div>
+ <div class="foot" style="flex-direction:column"><button class="cta" data-go="s08">네, 괜찮아요</button><button class="ghost" style="width:100%" data-go="s06">아니요 · 진료 카드로 할게요</button></div>
+</section>
+
+<!-- 08 실시간 통역 -->
+<style>
+.ihead{background:var(--blue);color:#fff;padding:10px 16px 12px}
+.ihead .r{display:flex;justify-content:space-between;align-items:center}
+.ihead .rec2{font-size:12.5px;background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;display:flex;gap:6px;align-items:center}
+.ihead .rec2 i{width:8px;height:8px;border-radius:50%;background:#86EFAC}
+.chat{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.who{font-size:11.5px;color:var(--sub);margin-bottom:2px}
+.bub{background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:11px 13px;max-width:88%}
+.bub b{font-size:16px;display:block;line-height:1.4}.bub small{color:var(--sub);font-size:12.5px}
+.me{align-self:flex-end;text-align:right}.me .bub{background:var(--blue);color:#fff;border:0;border-radius:18px 4px 18px 18px}.me .bub small{color:#DBEAFE}
+.term{background:var(--ambS);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.term b{color:var(--amb)}
+.check{align-self:flex-start;border:1px solid #BFD3FE;background:var(--blueS);color:var(--blue2);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+.ptt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 0}
+.ptt button{border-radius:18px;min-height:66px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px}
+.ptt .doc{background:#fff;border:2px solid var(--blue);color:var(--blue2)}.ptt .mine{background:var(--blue);color:#fff}
+.ptt small{font-weight:400;font-size:11.5px;opacity:.85}
+.ptt button:active{transform:scale(.97)}
+</style>
+<section class="scr" id="s08" data-t="08 실시간 통역" data-g="② 진료실 언어 지원">
+ <div class="ihead"><div class="r"><b style="font-size:17px">실시간 통역</b><span class="rec2"><i></i>통역 중 · 녹음 저장 안 함</span></div><div style="font-size:13px;opacity:.9;margin-top:4px">한국어 (의사) ⇄ Tiếng Việt (나) · 가온이비인후과</div></div>
+ <div class="chat" id="chat">
+  <div><div class="who">의사 · 한국어</div><div class="bub"><b>Tôi xem họng nhé. Khi nuốt có đau không?</b><small>목 좀 볼게요. 침 삼킬 때 아파요?</small></div></div>
+  <div class="me"><div class="who">나 · Tiếng Việt</div><div class="bub"><b>네, 많이 아파요. 어젯밤에 38도까지 열이 났어요.</b><small>Vâng, đau lắm. Tối qua tôi sốt 38 độ.</small></div></div>
+  <div><div class="who">의사 · 한국어</div><div class="bub"><b>Bạn bị viêm họng. Vì bạn dị ứng penicillin, tôi sẽ kê kháng sinh khác.</b><small>인후염이에요. 페니실린 알레르기가 있으니 다른 항생제로 처방할게요.</small></div></div>
+  <div class="term"><b>쉬운 풀이 · 인후염 = Viêm họng</b><br>Họng bị sưng, đỏ do nhiễm trùng. 목 안쪽에 염증이 생긴 것.</div>
+  <button class="check" data-toast="🔊 “제가 이해한 게 맞나요? 다른 항생제를 3일 먹으면 되나요?”">✓ 제가 이해한 게 맞나요?</button>
+ </div>
+ <div class="row" style="padding:0 16px"><button class="chip" data-toast="🔊 다시 말씀해 주세요">다시 말해 주세요</button><button class="chip" data-toast="🔊 천천히 말씀해 주세요">천천히 말해 주세요</button></div>
+ <div class="ptt"><button class="doc" id="pttDoc"><svg class="i"><use href="#i-mic"/></svg>의사 말하기<small>누르고 말하기 · 한국어</small></button><button class="mine" id="pttMe"><svg class="i"><use href="#i-mic"/></svg>내가 말하기<small>Nhấn giữ để nói</small></button></div>
+ <div class="foot"><button class="cta" style="background:#0F172A" data-go="s09">진료 끝 · 요약 보기</button></div>
+</section>
+
+<!-- 09 진료 요약 -->
+<style>
+.dx{background:var(--blue);color:#fff;border-radius:20px;padding:16px}
+.dx h3{margin:4px 0;font-size:26px}.dx p{margin:0;font-size:13.5px;opacity:.92}
+.said{margin:0;padding:0;list-style:none;counter-reset:n}
+.said li{counter-increment:n;display:flex;gap:10px;padding:7px 0;font-size:14.5px}
+.said li::before{content:counter(n);width:22px;height:22px;border-radius:50%;background:var(--blueS);color:var(--blue2);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sw{width:50px;height:30px;border-radius:99px;background:#CBD5E1;position:relative;flex:none}
+.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on::after{left:23px}
+</style>
+<section class="scr" id="s09" data-t="09 진료 요약" data-g="② 진료실 언어 지원" data-tab="2">
+ <div class="top"><button class="back" data-go="s08" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>진료 요약<small>11월 26일 · 가온이비인후과의원</small></h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <div class="dx"><div style="font-size:12.5px;opacity:.85">진단 · Chẩn đoán</div><h3>인후염 · Viêm họng</h3><p>Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ. · 약 먹고 쉬면 며칠 안에 좋아져요.</p></div>
+  <div class="card"><div class="h3">의사가 한 말</div><ol class="said">
+   <li><span>항생제는 좋아져도 <b>끝까지</b> 드세요.<br><span class="vn">Uống hết kháng sinh dù đã đỡ.</span></span></li>
+   <li><span>따뜻한 물을 자주 마시고 목을 쉬게 하세요.<br><span class="vn">Uống nước ấm, hạn chế nói nhiều.</span></span></li>
+   <li><span><b>3일 뒤</b>에도 열이 나면 다시 오세요.<br><span class="vn">Sau 3 ngày còn sốt thì quay lại.</span></span></li></ol></div>
+  <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>진료비 · 건강보험</small><b>6,400원 결제</b></div><div><small>처방</small><b>약 3종 · 3일분</b></div></div>
+  <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span><b>약은 병원이 아니라 약국에서 받아요.</b> 처방전을 들고 3일 안에 가세요. · Mang đơn thuốc ra nhà thuốc trong 3 ngày.</span></div>
+  <div class="card tog"><span><b>대화 내용 저장</b><br><span class="vn">내 휴대폰에만 · 음성은 저장 안 함</span></span><button class="sw" data-sw aria-label="대화 내용 저장"></button></div>
+ </div>
+ <div class="foot"><button class="ghost" data-go="s11" data-mode="rx"><svg class="i"><use href="#i-cam"/></svg>처방전 찍기</button><button class="cta" style="flex:1.4" data-go="s10"><svg class="i"><use href="#i-pin"/></svg>가까운 약국 찾기</button></div>
+</section>
+
+<!-- 10 약국 찾기 -->
+<style>
+.rx{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.left{background:var(--ambS);color:var(--amb);font-weight:800;border-radius:12px;padding:8px 10px;text-align:center;font-size:13px;flex:none}
+.left b{display:block;font-size:20px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px}
+.pcard .t{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.pcard .acts{display:flex;gap:8px;margin-top:10px}
+.pcard .acts button{flex:1;border:1px solid var(--line);border-radius:12px;min-height:42px;display:flex;gap:6px;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.pcard .acts .p{background:var(--blue);color:#fff;border-color:var(--blue)}
+.show{background:#fff;border:2px dashed #BFD3FE;border-radius:18px;padding:14px}
+.show .say{font-size:20px;font-weight:800}
+</style>
+<section class="scr" id="s10" data-t="10 약국 찾기" data-g="③ 약국·복약·기록" data-tab="1">
+ <div class="top"><button class="back" data-go="s09" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>약국 찾기<small>처방전을 받을 수 있는 가까운 약국</small></h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <div class="card rx"><span><b>처방 약 3종 · 3일분</b><br><span class="vn">가온이비인후과 · 11/26 발행</span></span><span class="left">처방전 유효<b>2일</b>11/28까지</span></div>
+  <div class="filt" data-multi role="group" aria-label="필터"><button class="fchip on" aria-pressed="true">영업 중</button><button class="fchip" aria-pressed="false">외국어 대응</button><button class="fchip on" aria-pressed="true">가까운 순</button></div>
+  <div class="pcard"><div class="t">가온약국 <span style="color:var(--green);font-size:13px">영업 중</span></div><div class="vn">120m 도보 2분 · 21:00까지</div><div><span class="tag">처방 조제</span><span class="tag g">영어 가능</span></div>
+   <div class="acts"><button data-toast="📞 02-123-4567 · 약이 있는지 먼저 물어보세요"><svg class="i"><use href="#i-phone"/></svg>전화</button><button class="p" data-toast="지도 앱으로 길찾기를 열어요"><svg class="i"><use href="#i-pin"/></svg>길찾기</button></div></div>
+  <div class="pcard"><div class="t">온누리약국 <span style="color:var(--green);font-size:13px">영업 중</span></div><div class="vn">300m 도보 4분 · 22:00까지</div><div><span class="tag">처방 조제</span><span class="tag g">야간</span></div>
+   <div class="acts"><button data-toast="📞 02-987-6543"><svg class="i"><use href="#i-phone"/></svg>전화</button><button class="p" data-toast="지도 앱으로 길찾기를 열어요"><svg class="i"><use href="#i-pin"/></svg>길찾기</button></div></div>
+  <div class="show"><span class="tag">약사에게 보여 주기</span><div class="say">이 처방전으로 약을 받고 싶어요.</div><div class="vn">Tôi muốn lấy thuốc theo đơn này. · 페니실린 알레르기 있어요.</div></div>
+ </div>
+ <div class="foot"><button class="cta" data-go="s11" data-mode="bag"><svg class="i"><use href="#i-cam"/></svg>약 받았어요 · 약봉투 찍기</button></div>
+</section>
+
+<!-- 11 찍기 -->
+<style>
+.vf{flex:1;background:#0B1220;display:flex;flex-direction:column;color:#fff;min-height:0}
+.vf .seg{background:rgba(255,255,255,.12);margin:4px 16px 0}.vf .seg button{color:#CBD5E1}.vf .seg button.on{background:#fff;color:var(--ink)}
+.stagev{flex:1;position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;isolation:isolate}
+.frame{position:relative;border:3px solid #60A5FA;border-radius:14px;display:grid;place-items:center;transition:width .25s,height .25s}
+.frame.rx{width:230px;height:300px}.frame.bag{width:270px;height:200px}
+.frame::before,.frame::after{content:"";position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 0 2000px rgba(11,18,32,.55);pointer-events:none}
+.doc{background:#F8FAFC;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;color:#334155;font-size:10px;font-weight:700}
+.doc.rx{width:190px;height:255px}.doc.bag{width:230px;height:150px;background:#FFFFFF;border-top:14px solid #93C5FD}
+.doc i{height:6px;border-radius:3px;background:#CBD5E1;display:block;flex-shrink:0}.doc i.b{background:#93B4F8;width:60%}
+.det{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);background:#fff;color:var(--green);font-weight:700;font-size:13px;border-radius:99px;padding:6px 12px;white-space:nowrap}
+.hint{text-align:center;font-size:13px;color:#CBD5E1;padding:8px 16px}
+.shut{display:flex;justify-content:space-around;align-items:center;padding:10px 24px 22px}
+.shut .sm{width:52px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#CBD5E1}
+.shut .sm span{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.shut .btn{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #0B1220}
+.which{display:none;background:#fff;color:var(--ink);border-radius:18px 18px 0 0;padding:14px 16px;gap:10px;flex-direction:column}
+.which.on{display:flex}.which .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.which .two div{border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12.5px}.which .two b{display:block;font-size:14px}
+</style>
+<section class="scr" id="s11" data-t="11 찍기 (처방전·약봉투)" data-g="③ 약국·복약·기록">
+ <div class="top" style="background:#0B1220;color:#fff"><button class="back" data-go="s02" aria-label="뒤로" style="color:#fff"><svg class="i"><use href="#i-back"/></svg></button><h2>찍어서 번역<small style="color:#94A3B8">처방전 · 약봉투 · 복약 안내문</small></h2><button class="lang" style="background:transparent;color:#fff;border-color:#334155" data-toggle-which>어떤 종이?</button></div>
+ <div class="vf">
+  <div class="seg" data-one id="camMode"><button class="on" data-m="auto">자동</button><button data-m="rx">처방전</button><button data-m="bag">약봉투</button></div>
+  <div class="stagev"><span class="det" id="det">✓ 처방전으로 알아봤어요</span>
+   <div class="frame rx" id="frame"><div class="doc rx" id="docv"><span>처 방 전</span><i class="b"></i><i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:50%"></i></div></div></div>
+  <div class="hint" id="hint">A4 처방전 전체가 틀 안에 들어오게 · 밝은 곳에서 찍어 주세요</div>
+  <div class="which" id="which"><b>어떤 종이를 찍나요? · Bạn đang chụp giấy gì?</b>
+   <div class="two"><div><b>처방전 · Đơn thuốc</b>병원에서 받은 A4 종이.<br>약국에 가기 <strong>전</strong>에 찍으면 약 이름과 약국을 찾아요.</div><div><b>약봉투 · Túi thuốc</b>약국에서 받은 봉투나 안내문.<br>약을 받은 <strong>후</strong>에 찍으면 먹는 법과 알림을 만들어요.</div></div></div>
+  <div class="shut"><button class="sm" data-toast="사진첩에서 고르기 (프로토타입에서는 예시 사진)"><span><svg class="i"><use href="#i-cam"/></svg></span>사진첩</button>
+   <button class="btn" id="shutter" aria-label="찍기"></button>
+   <button class="sm" data-toast="플래시 켬"><span>⚡</span>플래시</button></div>
+ </div>
+</section>
+
+<!-- 12 읽은 내용 확인 -->
+<style>
+.rhd{display:flex;gap:12px;align-items:center}
+.thumb{width:64px;height:84px;border-radius:10px;background:#E2E8F0;flex:none;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line)}
+.thumb i{height:4px;border-radius:2px;background:#94A3B8;display:block}.thumb.bag{height:56px;border-top:8px solid #93C5FD;background:#fff}
+.rhd b{display:block;font-size:16px}.rhd small{color:var(--sub);font-size:12.5px}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F1F5F9}
+.rl:last-child{border:0}.rl b{font-size:14.5px;display:block}.rl small{color:var(--sub);font-size:12.5px;display:block}
+.rl button{white-space:nowrap;color:var(--blue2);font-weight:700;font-size:13px;min-height:36px;padding:0 6px}
+.rl.warn{background:#FFFBEB;margin:0 -14px;padding:10px 14px;border-left:4px solid #F59E0B}
+.rl.warn .flag{color:var(--amb);font-size:12px;font-weight:700}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.how div{background:#F8FAFC;border-radius:12px;padding:8px 4px;font-size:12px;color:var(--sub)}.how b{display:block;color:var(--ink);font-size:15px}
+.cta[disabled]{background:#94A3B8;cursor:not-allowed}
+.vbox{display:none;flex-direction:column;gap:12px}.vbox.on{display:flex}
+</style>
+<section class="scr" id="s12" data-t="12 읽은 내용 확인" data-g="③ 약국·복약·기록">
+ <div class="top"><button class="back" data-go="s11" aria-label="다시 찍기"><svg class="i"><use href="#i-back"/></svg></button><h2>이렇게 읽었어요<small>App đã đọc như sau · 틀린 곳이 있으면 고쳐 주세요</small></h2></div>
+ <div class="body">
+  <div class="vbox" id="vRx">
+   <div class="card rhd"><span class="thumb"><i></i><i></i><i></i><i style="width:60%"></i><i></i></span><span><span class="tag">처방전 · Đơn thuốc</span><b>가온이비인후과의원</b><small>11/26 발행 · 약 3종 · 3일분</small></span></div>
+   <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span><b>약국에 가져갈 수 있는 기간: 2일 남음 (11/28까지).</b> 처방전 원본 종이를 꼭 가져가세요.</span></div>
+   <div class="card"><div class="h3">처방된 약 <em>원문 · 번역</em></div>
+    <div class="rl"><span><b>타이레놀정 500mg</b><small>Hạ sốt, giảm đau · 1정 · 하루 3번</small></span><button data-toast="원본 사진에서 이 줄을 보여 줘요">원본</button></div>
+    <div class="rl"><span><b>록소닌정</b><small>Kháng viêm · 1정 · 하루 3번</small></span><button data-toast="원본 사진에서 이 줄을 보여 줘요">원본</button></div>
+    <div class="rl warn"><span><span class="flag">⚠ 글자가 흐려요 · 확인 필요</span><b>세○클러캡슐 250mg ?</b><small>Kháng sinh · 1캡슐 · 하루 3번</small></span><button data-toast="흐린 글자를 직접 고치거나 약사에게 확인해요">고치기</button></div></div>
+   <div class="note blue"><svg class="i"><use href="#i-check"/></svg><span>알레르기와 비교했어요: <b>페니실린 계열 약 없음</b>. 흐린 약은 약사에게 한 번 더 확인하세요.</span></div>
+  </div>
+  <div class="vbox" id="vBag">
+   <div class="card rhd"><span class="thumb bag"><i></i><i></i><i style="width:60%"></i></span><span><span class="tag">약봉투 · Túi thuốc</span><b>가온약국</b><small>11/26 조제 · 3일분 · 한 봉지에 3알</small></span></div>
+   <div class="note green" style="background:var(--greenS);color:#14532D"><svg class="i"><use href="#i-check"/></svg><span>찍어 둔 <b>처방전과 같은 약이에요</b> (3종 일치)</span></div>
+   <div class="card"><div class="h3">먹는 법 <em>Cách uống</em></div>
+    <div class="how"><div>언제<b>하루 3번</b>아침·점심·저녁</div><div>시간<b>식후 30분</b>밥 먹고 30분 뒤</div><div>기간<b>3일</b>11/26–11/28</div></div></div>
+   <div class="card"><div class="h3">한 봉지에 든 약</div>
+    <div class="rl"><span><b>흰색 둥근 알 · 해열·진통제</b><small>Hạ sốt, giảm đau</small></span><button data-toast="틀린 글자를 고칠 수 있어요">고치기</button></div>
+    <div class="rl"><span><b>노란 알 · 소염제</b><small>Kháng viêm · giảm sưng họng</small></span><button data-toast="틀린 글자를 고칠 수 있어요">고치기</button></div>
+    <div class="rl"><span><b>캡슐 · 항생제</b><small>Kháng sinh · uống hết 3 ngày</small></span><button data-toast="틀린 글자를 고칠 수 있어요">고치기</button></div></div>
+  </div>
+  <div class="chk card" data-toggle id="okChk" style="padding:12px 14px"><i></i><span><b>종이와 내용이 같아요</b><br><span class="vn">Nội dung giống trên giấy · 확인해야 다음으로 갈 수 있어요</span></span></div>
+  <div class="vn" style="text-align:center">사진은 내 휴대폰에만 저장돼요 · 확인 후 지울 수 있어요</div>
+ </div>
+ <div class="foot"><button class="cta" id="rCta" disabled>가까운 약국 찾기</button></div>
+</section>
+
+<!-- 12 복약 안내 -->
+<style>
+.day{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.day div{border-radius:14px;padding:10px 6px;text-align:center;background:#F8FAFC;border:1px solid var(--line);font-size:12.5px}
+.day b{display:block;font-size:15px}.day .done{background:var(--greenS);border-color:#BBF7D0;color:var(--green)}.day .next{border:2px solid var(--blue);background:var(--blueS)}
+.med{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #F1F5F9}
+.med:last-child{border:0}.med .pi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--blueS);color:var(--blue)}
+.med b{display:block;font-size:15px}.med .q{margin-left:auto;text-align:right;font-weight:700;font-size:13px;white-space:nowrap}
+</style>
+<section class="scr" id="s13" data-t="13 복약 안내" data-g="③ 약국·복약·기록" data-tab="3">
+ <div class="top"><button class="back" data-go="s12" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>복약 안내<small>인후염 · 3일분 (11/26–11/28)</small></h2></div>
+ <div class="body">
+  <div class="emp"><span class="ic"><svg class="i"><use href="#i-pill"/></svg></span><b>아직 등록된 약이 없어요</b><p>Chưa có thuốc nào. 처방전이나 약봉투를 찍으면 먹는 법과 알림이 여기에 생겨요.</p></div>
+  <button class="mini keep" data-go="s11" data-mode="auto" style="width:100%"><span class="ic"><svg class="i"><use href="#i-cam"/></svg></span><span><b>처방전·약봉투 찍기</b><small>새 약을 받았다면 찍어서 등록해요</small></span></button>
+  <div class="seg" data-one id="medLang"><button data-ml="vn">Tiếng Việt</button><button data-ml="ko">한국어</button><button class="on" data-ml="both">함께 보기</button></div>
+  <div class="card"><div class="h3">오늘 먹을 약 <em>1 / 3 완료</em></div>
+   <div class="day"><div class="done">아침<b>✓ 먹었어요</b>식후 30분</div><div class="next">점심<b>13:30</b>알림</div><div>저녁<b>19:30</b>알림</div></div>
+   <div class="vn" style="margin-top:8px">식후 30분 = <b>밥 먹고 30분 뒤</b> · Ăn xong 30 phút rồi uống</div></div>
+  <div class="card"><div class="h3">한 번에 먹는 약 3종 <button style="color:var(--blue2);font-weight:700;font-size:13px" data-go="s11" data-mode="bag">다시 찍기</button></div>
+   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko">해열·진통제</b><span class="vn ml-vn">Hạ sốt, giảm đau · làm hết sốt và đau họng</span></span><span class="q">1정<br>하루 3번</span></div>
+   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko">소염제</b><span class="vn ml-vn">Kháng viêm · giảm sưng họng</span></span><span class="q">1캡슐<br>하루 3번</span></div>
+   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko">항생제 <span class="tag" style="font-size:11px">페니실린 계열 아님 ✓</span></b><span class="vn ml-vn">Kháng sinh · uống hết 3 ngày dù đã đỡ</span></span><span class="q">1정<br>하루 3번</span></div></div>
+  <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span>먹는 동안 <b>술 금지</b>, 졸릴 수 있어요. · Không uống rượu, có thể buồn ngủ.</span></div>
+ </div>
+ <div class="foot"><button class="ghost" data-toast="알림이 켜져 있어요 (13:30, 19:30)">🔔 알림 켜짐</button><button class="cta" style="flex:1.3" data-toast="약사에게 보여 줄 질문 문장을 만들어요">약사에게 질문</button></div>
+</section>
+
+<!-- 13 건강 프로필 -->
+<style>
+.pf{background:var(--blue);color:#fff;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center}
+.pf .av{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.pf b{font-size:18px;display:block}.pf small{opacity:.85}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:14px}
+.li:last-child{border:0}.li span:first-child{color:var(--sub)}.li b{text-align:right}
+.rec3{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F1F5F9}.rec3:last-child{border:0}
+.rec3 .d{font-weight:800;color:var(--blue);width:44px}.rec3 button{margin-left:auto;color:var(--blue2);font-weight:700;font-size:13px;min-height:36px}
+</style>
+<section class="scr" id="s14" data-t="14 건강 프로필" data-g="③ 약국·복약·기록" data-tab="4">
+ <div class="top"><h2>건강 프로필</h2><button class="lang">한국어</button></div>
+ <div class="body">
+  <div class="pf"><span class="av">L</span><span><b>Nguyen Linh</b><small>24세 · 여 · 유학(D-2) · Tiếng Việt</small></span></div>
+  <div class="card"><div class="li"><span>언어 · 체류</span><b>Tiếng Việt · 유학(D-2)</b></div><div class="li"><span>건강보험</span><b>국민건강보험 (지역가입)</b></div><div class="li"><span>약 알레르기</span><b style="color:var(--red)" class="alg">⚠ 페니실린</b><button class="alg0" hidden style="color:var(--blue2);font-weight:700" data-toast="알레르기를 입력해요 (민감정보 동의 후 저장)">+ 입력하기</button></div><div class="li"><span>복용 중인 약 · 만성 질환</span><b>없음</b></div><div class="li"><span>비상 연락처</span><b class="alg">1명 등록됨</b><button class="alg0" hidden style="color:var(--blue2);font-weight:700" data-toast="비상 연락처를 추가해요">+ 추가하기</button></div></div>
+  <div class="note blue"><svg class="i"><use href="#i-lock"/></svg><span><b>건강 정보는 내 휴대폰에만 저장돼요.</b> 알레르기·질환은 민감정보라서 입력할 때 따로 동의를 받아요. 언제든 지울 수 있어요.</span></div>
+  <div class="card tog"><span><b>진료 카드에 자동으로 넣기</b><br><span class="vn">알레르기·복용약을 의사에게 함께 보여 줘요</span></span><button class="sw on" data-sw aria-label="진료 카드에 넣기"></button></div>
+  <div class="card emp2" hidden><div class="h3">진료 기록</div><div class="vn">아직 진료 기록이 없어요. 진료가 끝나면 요약이 여기에 저장돼요.</div></div>
+  <div class="card recs"><div class="h3">진료 기록 <em>기기에만 저장</em></div>
+   <div class="rec3"><span class="d">11.26</span><span><b>가온이비인후과의원</b><br><span class="vn">인후염 · 약 3일분</span></span><button data-go="s09">요약 보기</button></div>
+   <div class="rec3"><span class="d">09.14</span><span><b>해온내과의원</b><br><span class="vn">장염 · 약 2일분</span></span><button data-toast="지난 진료 요약 (예시)">요약 보기</button></div></div>
+  <button class="ghost keep" style="width:100%;color:var(--sub);font-weight:500" data-sheet="shReset">↺ 프로토타입 처음 상태로 (발표·테스트용)</button>
+ </div>
+</section>
+
+<div class="tabs" id="tabs" style="position:absolute;left:0;right:0;bottom:0">
+ <button data-go="s02"><svg class="i"><use href="#i-home"/></svg>홈</button>
+ <button data-go="s04"><svg class="i"><use href="#i-hosp"/></svg>병원</button>
+ <button data-go="s06"><svg class="i"><use href="#i-mic"/></svg>통역</button>
+ <button data-go="s13" class="bd"><svg class="i"><use href="#i-pill"/></svg>내 약<em id="medBadge" hidden>1</em></button>
+ <button data-go="s14"><svg class="i"><use href="#i-user"/></svg>프로필</button>
+</div>
+<style>
+.sheet:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.dim{position:absolute;inset:0;background:rgba(15,23,42,.45);display:none;z-index:20}.dim.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 22px;z-index:21;transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;gap:12px;max-height:86%;overflow-y:auto}
+.sheet.on{transform:none}.sheet .grab{width:40px;height:5px;border-radius:9px;background:#CBD5E1;align-self:center}
+.sheet h3{margin:0;font-size:19px}.say119{background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.say119 b{font-size:19px;display:block;line-height:1.4}.call{background:var(--red);color:#fff;font-weight:800;border-radius:16px;min-height:56px;width:100%;font-size:17px;display:flex;gap:8px;align-items:center;justify-content:center}
+.lrow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;width:100%}.lrow.on{border:2px solid var(--blue);background:var(--blueS);font-weight:700}
+.listen{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
+.pulse{width:86px;height:86px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px var(--blueS);animation:pl 1.4s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 20px rgba(37,99,235,.08)}}
+</style>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sh119" role="dialog" aria-label="119">
+ <span class="grab"></span><h3>119 응급 · 의료상담</h3>
+ <div class="vn">24시간 · 구급차, 응급처치 안내, 지금 여는 병원·약국 안내</div>
+ <button class="call" data-toast="📞 119에 전화를 걸어요 (프로토타입)"><svg class="i"><use href="#i-phone"/></svg>119 전화하기</button>
+ <div class="say119"><span class="tag r">전화하면 이렇게 말하세요</span><b>“외국인이에요. 베트남어 통역 부탁해요.”</b><span class="vn">Tôi là người nước ngoài. Xin cho tôi phiên dịch tiếng Việt.</span>
+  <button class="chip" style="margin-top:8px" data-toast="🔊 외국인이에요. 베트남어 통역 부탁해요.">🔊 대신 읽어 주기</button></div>
+ <div class="say119"><span class="tag g">지금 위치</span><b style="font-size:16px">서울 성동구 왕십리로 222 근처</b><span class="vn">예시 주소 · 위치 권한으로 자동 표시</span></div>
+ <button class="ghost" style="width:100%" data-toast="📞 1345 외국인종합안내센터로 연결 (프로토타입)">1345 외국어 전화 통역</button>
+ <button class="ghost" style="width:100%" data-close>닫기</button>
+</div>
+<div class="sheet" id="shReset" role="dialog" aria-label="초기화">
+ <span class="grab"></span><h3>처음 상태로 돌아갈까요?</h3>
+ <div class="vn">지금까지 누른 것(진료 여정, 필터, 체크, 통역 대화, 복약 기록)이 모두 지워져요.</div>
+ <button class="cta" data-reset="s01">시작 설정부터 다시</button>
+ <button class="ghost" style="width:100%" data-reset="s02">홈에서 다시 (첫 사용자)</button>
+ <button class="ghost" style="width:100%;border:0" data-close>취소</button>
+</div>
+<div class="sheet" id="shLang" role="dialog" aria-label="언어">
+ <span class="grab"></span><h3>언어 · Ngôn ngữ</h3>
+ <div class="vn">화면 언어와 통역 언어를 바꿔요. 바로 적용돼요.</div>
+ <button class="lrow" data-close data-toast="프로토타입은 한국어 화면만 있어요">Tiếng Việt <span class="vn">베트남어</span></button>
+ <button class="lrow on" data-close>한국어 <span class="vn">✓ 지금 화면</span></button>
+ <button class="lrow" data-close data-toast="프로토타입은 한국어 화면만 있어요">English</button>
+ <button class="lrow" data-close data-toast="프로토타입은 한국어 화면만 있어요">中文</button>
+</div>
+<div class="sheet" id="shVoice" role="dialog" aria-label="음성 입력">
+ <span class="grab"></span><h3>Tiếng Việt로 말해 주세요</h3>
+ <div class="listen"><span class="pulse"><svg class="i" style="width:34px;height:34px"><use href="#i-mic"/></svg></span><span class="vn">듣는 중… · Đang nghe</span></div>
+ <div class="say119"><b style="font-size:16px">“Tôi bị đau họng và sốt từ hôm qua.”</b><span class="vn">→ 목 · 열 · 어제부터</span></div>
+ <button class="cta" data-close data-toast="목·열·어제로 골랐어요. 확인해 주세요">이대로 적용</button>
+</div>
+<div class="toast" id="toast" style="z-index:30"></div>
+</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const scr=$$('.scr'),tabs=$('#tabs'),idx=$('#idx');
+let last='';
+// presenter index
+let g='';
+scr.forEach(s=>{if(s.dataset.g!==g){g=s.dataset.g;const d=document.createElement('div');d.className='grp';d.textContent=g;idx.appendChild(d)}
+ const b=document.createElement('button');const [n,...t]=s.dataset.t.split(' ');b.innerHTML='<span></span>';b.firstChild.textContent=n;b.append(t.join(' '));b.dataset.go=s.id;idx.appendChild(b)});
+// tab bar sits inside each screen's area: give bodies room
+function show(id){
+ const s=document.getElementById(id)||scr[0];
+ scr.forEach(x=>x.classList.toggle('on',x===s));
+ const t=s.dataset.tab;tabs.style.display=t===undefined?'none':'flex';
+ s.style.bottom=t===undefined?'0':tabs.offsetHeight+'px';
+ $$('#tabs button').forEach((b,i)=>b.classList.toggle('on',String(i)===t));
+ $$('#idx button').forEach(b=>b.classList.toggle('on',b.dataset.go===s.id));
+ if(location.hash.slice(1)!==s.id){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+ const bd=s.querySelector('.body,.chat');if(bd)bd.scrollTop=0;
+}
+document.addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);return}
+ const t=e.target.closest('[data-toast]');if(t){toast(t.dataset.toast)}
+ const one=e.target.closest('[data-one]>button');if(one){[...one.parentNode.children].forEach(c=>c.classList.toggle('on',c===one));
+  const p=one.parentNode;if(p.dataset.pane){$$('#'+p.dataset.pane+' > .pane').forEach((x,i)=>x.classList.toggle('on',String(i)===one.dataset.p))}
+  if(p.id==='pain'){$('#painL').textContent=one.dataset.l;$('#redflag').hidden=!one.dataset.l.startsWith('5')}
+  if(p.id==='viewSeg'){const m=one.dataset.v==='map';$('#hmap').hidden=!m;$('#hlist').style.display=m?'none':'flex'}
+  if(p.id==='medLang'){const v=one.dataset.ml;$$('.ml-vn').forEach(x=>x.style.display=v==='ko'?'none':'');$$('.ml-ko').forEach(x=>x.style.display=v==='vn'?'none':'')}}
+ const m=e.target.closest('[data-multi]>button');if(m){m.classList.toggle('on');m.setAttribute('aria-pressed',m.classList.contains('on'))}
+ const tg=e.target.closest('[data-toggle]');if(tg)tg.classList.toggle('on');
+ const sw=e.target.closest('[data-sw]');if(sw)sw.classList.toggle('on');
+ const st=e.target.closest('#stay>button');if(st){$$('#stay>button').forEach(b=>b.classList.toggle('on',b===st));rec(st.dataset.k)}
+});
+const R={a:['국민건강보험 가입 대상이에요','외국인등록을 하면 바로 적용돼요. 병원·약국에서 외국인등록증만 보여 주면 돼요.'],
+ b:['직장 건강보험일 가능성이 높아요','회사를 통해 가입돼요. 외국인등록증으로 확인할 수 있어요.'],
+ b2:['국민건강보험 가입 대상이에요','결혼이민(F-6)은 입국한 날부터 적용돼요.'],
+ c:['국민건강보험 가입 대상이에요','영주(F-5)는 입국일부터, 그 밖의 장기 체류는 6개월 뒤부터 적용돼요.'],
+ d:['6개월 이상 지내면 가입 대상이에요','한국에 온 지 6개월이 안 됐다면 아직 적용이 안 될 수 있어요.'],
+ e:['건강보험 대상이 아니에요','여행자보험이 있으면 진료 후 영수증으로 청구해요. 예상 진료비는 보험 없음 기준으로 보여 드려요.']};
+function rec(k){$('#recT').textContent=R[k][0];$('#recP').textContent=R[k][1]}
+let tm;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)}
+// push-to-talk demo
+const chat=$('#chat');
+function add(me,big,small){const w=document.createElement('div');if(me)w.className='me';w.innerHTML='<div class="who"></div><div class="bub"><b></b><small></small></div>';
+ w.querySelector('.who').textContent=me?'나 · Tiếng Việt':'의사 · 한국어';w.querySelector('b').textContent=big;w.querySelector('small').textContent=small;chat.appendChild(w);chat.scrollTop=chat.scrollHeight}
+$('#pttDoc').addEventListener('click',()=>add(false,'Uống thuốc 3 ngày, sau ăn 30 phút.','약은 3일 동안, 식후 30분에 드세요.'));
+$('#pttMe').addEventListener('click',()=>add(true,'알겠습니다. 술을 마셔도 되나요?','Tôi hiểu rồi. Tôi có được uống rượu không?'));
+
+// r3: journey state machine, tabs by origin, history back, sheets
+let st='A',symDone=false,consent=false,ret=null,cur=0,hist=[],took=0;
+let first=true;
+const J={B:{n:2,x:'병원에 도착하면 진료 카드 보여 주기',g:'s06'},C:{n:3,x:'처방전 들고 약국 가기 · 2일 남음',g:'s10'},D:{n:4,x:'',g:'s13'},E:{n:5,x:'',g:''}};
+function home(){const j=$('#jour'),k=J[st];if(k)first=false;j.hidden=!k;$('#medsoon').hidden=st!=='D';$('#medBadge').hidden=st!=='D';
+ $('#hero').classList.toggle('compact',!!k);
+ if(k){$('#jTitle').textContent=st==='E'?'복약이 끝났어요':'진행 중인 진료 여정';$$('#jSteps>div').forEach((d,i)=>{d.className=i===0&&!symDone&&st!=='E'?'skip':i+1<k.n?'done':i+1===k.n?'now':''});
+  $('#jTxt').textContent=k.x;$('#jTxt').hidden=!k.x;$('#jNext').hidden=st==='E';$('#jDone').hidden=st!=='E';$('#jQ').hidden=st!=='E';if(k.g)$('#jNext').dataset.go=k.g}
+ empty()}
+function empty(){const noMed=!['D','E'].includes(st)&&first;$('#s13').classList.toggle('empty',noMed);
+ $('#s14 .recs').hidden=first;$('#s14 .emp2').hidden=!first;$$('#s14 .alg').forEach(x=>x.hidden=first);$$('#s14 .alg0').forEach(x=>x.hidden=!first)}
+let mode='auto',seen='rx';
+function setMode(m){mode=m;$$('#camMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ const k=m==='auto'?seen:m;$('#frame').className='frame '+k;$('#docv').className='doc '+k;
+ $('#docv').firstChild.textContent=k==='rx'?'처 방 전':'가온약국 · 복약 안내';
+ $('#det').textContent=m==='auto'?(k==='rx'?'✓ 처방전으로 알아봤어요':'✓ 약봉투로 알아봤어요'):(k==='rx'?'처방전 모드':'약봉투 모드');
+ $('#hint').textContent=k==='rx'?'A4 처방전 전체가 틀 안에 들어오게 · 밝은 곳에서 찍어 주세요':'봉투 앞면의 글자가 모두 보이게 · 구겨진 곳은 펴 주세요';
+ $('#frame').dataset.k=k}
+let kind='rx';
+function result(){kind=$('#frame').dataset.k||'rx';$('#vRx').classList.toggle('on',kind==='rx');$('#vBag').classList.toggle('on',kind==='bag');
+ $('#okChk').classList.remove('on');const c=$('#rCta');c.disabled=true;c.textContent=kind==='rx'?'가까운 약국 찾기':'복약 알림 설정하기';c.removeAttribute('data-go')}
+function sheet(id){$('#dim').classList.add('on');$$('.sheet').forEach(x=>x.classList.toggle('on',x.id===id))}
+function close(){$('#dim').classList.remove('on');$$('.sheet').forEach(x=>x.classList.remove('on'))}
+function resetAll(to){try{history.replaceState(null,'','#'+to)}catch(_){}
+ try{location.reload()}catch(_){}
+ setTimeout(()=>{st='A';first=true;symDone=false;consent=false;ret=null;cur=0;hist=[];took=0;seen='rx';setMode('auto');
+  $$('#chat>div').forEach((d,i)=>{if(i>4)d.remove()});close();show(to);toast('처음 상태로 돌아왔어요')},900)}
+document.addEventListener('click',e=>{
+ const rs=e.target.closest('[data-reset]');if(rs){e.stopPropagation();resetAll(rs.dataset.reset);return}
+ const bk=e.target.closest('.back');if(bk&&hist.length>1){e.stopPropagation();hist.pop();const prev=hist.pop();show(prev);return}
+ const tb=e.target.closest('#tabs button');if(tb){cur=[...tb.parentNode.children].indexOf(tb);hist=[];if(tb.dataset.go==='s04')root4=true}
+ const sh=e.target.closest('[data-sheet]');if(sh){e.stopPropagation();sheet(sh.dataset.sheet);return}
+ if(e.target.closest('[data-close]')||e.target.id==='dim')setTimeout(close,0);
+ if(e.target.closest('[data-voice]'))setTimeout(()=>sheet('shVoice'),250);
+ const r=e.target.closest('[data-ret]');if(r)ret=r.dataset.ret;
+ const go=e.target.closest('[data-mode]');if(go&&go.dataset.go==='s11'){if(go.dataset.mode==='bag')seen='bag';if(go.dataset.mode==='rx')seen='rx';setMode(go.dataset.mode)}
+ const cm=e.target.closest('#camMode button');if(cm)setMode(cm.dataset.m);
+ if(e.target.closest('[data-toggle-which]'))$('#which').classList.toggle('on');
+ if(e.target.closest('#okChk')){const on=!$('#okChk').classList.contains('on');const c=$('#rCta');c.disabled=!on;if(on)c.dataset.go=kind==='rx'?'s10':'s13';else c.removeAttribute('data-go')}
+ if(e.target.closest('#rCta')&&kind==='bag'&&!e.target.closest('#rCta').disabled)st='D';
+ if(e.target.closest('#s03 .foot .cta')){symDone=true;if(ret){e.stopPropagation();const t=ret;ret=null;show(t);return}}
+ if(e.target.closest('#s05 .foot .cta')&&(st==='A'))st='B';
+ if(e.target.closest('[data-int]')){e.stopPropagation();show(consent?'s08':'s07');return}
+ if(e.target.closest('[data-pane0]')||tb&&tb.dataset.go==='s06'){const p=tb&&tb.dataset.go==='s06'?1:0;$$('#s06 [data-pane] button').forEach((x,i)=>x.classList.toggle('on',i===p));$$('#cardP>.pane').forEach((x,i)=>x.classList.toggle('on',i===p))}
+ if(e.target.closest('#startInt')){e.stopPropagation();show(consent?'s08':'s07');return}
+ if(e.target.closest('#s07 .foot .cta'))consent=true;
+ if(e.target.closest('#s08 .foot .cta')&&'AB'.includes(st))st='C';
+ if(e.target.closest('#took')){e.stopPropagation();took++;$('#mdT').textContent=took===1?'다음 약 · 저녁 19:30':'오늘 약을 다 먹었어요';$('#medBadge').hidden=true;toast('✓ 점심 약을 먹었다고 기록했어요');return}
+ if(e.target.closest('#jOk')){st='A';first=false;home();toast('다행이에요! 기록은 마이에 남아 있어요')}
+ const g=e.target.closest('[data-go]');if(g&&!g.closest('#tabs')&&g.dataset.go!=='s04')root4=false;
+},true);
+let root4=false;
+$('#shutter').addEventListener('click',()=>{result();show('s12')});
+const _show=show;show=function(id){id=document.getElementById(id)?id:'s01';
+ if(id==='s02'){cur=0;home()}
+ if(id==='s12'&&!$('#vRx').classList.contains('on')&&!$('#vBag').classList.contains('on'))result();
+ $('#s04').classList.toggle('root',id==='s04'&&root4);
+ $('#symBan').hidden=symDone;empty();
+ if(hist[hist.length-1]!==id)hist.push(id);
+ _show(id);
+ const bk=document.getElementById(id).querySelector('.back');if(bk)bk.style.display=(hist.length>1||!document.getElementById(id).dataset.tab)?'':'none';
+ const t=document.getElementById(id).dataset.tab;if(t!==undefined){if(['s02','s14'].includes(id))cur=+t;$$('#tabs button').forEach((b,i)=>b.classList.toggle('on',i===cur))}};
+{const d=document.createElement('div');d.className='grp';d.textContent='초기화';idx.appendChild(d);
+ [['↺ 시작 설정부터 다시','s01'],['↺ 홈에서 다시 (첫 사용자)','s02']].forEach(([t,g])=>{const b=document.createElement('button');b.dataset.reset=g;b.textContent=t;b.style.fontWeight='700';b.style.color='#1D4ED8';idx.appendChild(b)})}
+{const d=document.createElement('div');d.className='grp';d.textContent='홈 상태 미리보기';idx.appendChild(d);
+ [['A 처음','A'],['B 병원 가는 중','B'],['C 약국 가기 전','C'],['D 복약 중','D'],['E 복약 끝','E']].forEach(([t,n])=>{const b=document.createElement('button');b.innerHTML='<span>·</span>';b.append(t);b.addEventListener('click',()=>{st=n;if(n!=='A'){symDone=true;first=false}else{first=true;symDone=false}show('s02')});idx.appendChild(b)})}
+setMode('auto');home();
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'s01');
+(function splash(){var h=location.hash.slice(1);if(h&&h!=='s01')return;var p=document.querySelector('.phone');if(!p)return;
+ var d=document.createElement('div');d.id='splash';d.setAttribute('role','img');d.setAttribute('aria-label','apayo 아파요 시작 화면');
+ d.style.cssText='position:absolute;inset:0;z-index:39;background:linear-gradient(180deg,#0D1430 0%,#2A4496 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s ease;cursor:pointer';
+ d.innerHTML='<div style="display:flex;align-items:flex-start;gap:6px"><span style="font-size:64px;font-weight:800;line-height:1.1;color:#fff;letter-spacing:-.5px">apayo</span><span style="position:relative;width:28px;height:28px;margin-top:10px"><i style="position:absolute;left:10px;top:0;width:8px;height:28px;background:#E4FF3C;border-radius:2px"></i><i style="position:absolute;left:0;top:10px;width:28px;height:8px;background:#E4FF3C;border-radius:2px"></i></span></div><div style="font-size:24px;font-weight:700;color:#fff;margin-top:22px">아파요</div>';
+ p.appendChild(d);var gone=false;function hide(){if(gone)return;gone=true;d.style.opacity='0';setTimeout(function(){d.remove()},400)}
+ d.addEventListener('click',hide);setTimeout(hide,1800)})();
+}
+</script>
+
+<style id="ip17">
+/* iPhone 17 Pro: display 402x874pt, safe area top 59 / bottom 34, Dynamic Island */
+@media (pointer:fine),(min-width:601px){
+.stage{padding:20px 16px!important;align-items:flex-start}
+.phone{flex:none;width:426px!important;height:898px!important;border:12px solid #17181C!important;border-radius:67px!important;
+ box-shadow:0 0 0 1.5px #8E9199,0 0 0 3.5px #3A3C42,0 34px 60px -22px rgba(15,23,42,.5)!important;transform-origin:top center;position:sticky!important;top:20px}
+.status{display:flex!important;height:59px;padding:19px 30px 0 46px;align-items:center;font-size:17px;font-weight:700;letter-spacing:-.2px;position:relative;z-index:2}
+.status .st-ico{display:flex;gap:6px;align-items:center}
+.phone::before{content:"";position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000;z-index:40;pointer-events:none}
+.phone::after{content:"";position:absolute;bottom:8px;left:50%;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:#0F172A;z-index:40;pointer-events:none}
+.scr{top:59px!important}
+.tabs{padding-bottom:30px}
+.scr:not([data-tab]) .foot{padding-bottom:36px}
+.scr:not([data-tab])>.body:last-child,.scr:not([data-tab])>.chat:last-child{padding-bottom:42px}
+.shut{padding-bottom:42px}
+.sheet{padding-bottom:40px}
+.toast{bottom:112px}
+.phone:has(#s08.on) .status{background:var(--blue);color:#fff}
+.phone:has(#s11.on) .status{background:#0B1220;color:#fff}
+.phone:has(#s11.on)::after{background:#fff}
+}
+/* wider side margins inside the display + no scrollbar gutters */
+@media (pointer:fine),(min-width:601px){
+.top{padding-left:20px;padding-right:20px}
+.body{padding-left:20px;padding-right:20px}
+.chat,.ihead,.ptt,.hint{padding-left:20px;padding-right:20px}
+.foot{padding-left:20px;padding-right:20px}
+.sheet{padding-left:20px;padding-right:20px}
+.which{padding-left:20px;padding-right:20px}
+.vf .seg{margin-left:20px;margin-right:20px}
+#s08>.row{padding:0 20px!important}
+.tabs{padding-left:10px;padding-right:10px}
+.toast{left:20px;right:20px}
+.body,.chat,.sheet,.idx{scrollbar-width:none}
+.body::-webkit-scrollbar,.chat::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+}
+.parts button svg{width:28px;height:28px}
+/* presenter index: always available next to the phone */
+@media (pointer:fine),(min-width:601px){
+.stage{gap:24px!important}
+.idx{display:block!important;flex:none;width:210px!important;top:20px!important;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}
+}
+@media (pointer:fine) and (max-width:619px){
+.stage{gap:12px!important;padding:20px 10px!important}
+.idx{width:168px!important}
+.idx h1{font-size:17px}.idx button{font-size:13px;padding:6px 8px}
+}
+</style>
+<script>
+(function(){var p=document.getElementById('phone');if(!p)return;
+var bare=window.matchMedia('(pointer:coarse) and (max-width:600px)');
+function fit(){if(bare.matches){p.style.transform='';p.style.margin='';return}
+ var side=window.innerWidth>=620?234:180;var s=Math.min(1,(window.innerHeight-40)/898,(window.innerWidth-(window.innerWidth>=620?32:20)-side)/426);if(!(s>0))s=1;
+ p.style.transform=s<1?'scale('+s+')':'';
+ p.style.margin=s<1?('0 '+(-(1-s)*426/2)+'px '+(-(1-s)*898)+'px'):'';}
+window.addEventListener('resize',fit);fit();
+(function fixTabs(){var c=document.querySelector('.scr.on'),t=document.getElementById('tabs');if(c&&t&&c.dataset.tab!==undefined)c.style.bottom=t.offsetHeight+'px'})();})();
+</script>
+<style id="ins-map">
+/* 금액은 권유가 아니라 정보: 두 기준을 같은 무게, 같은 색으로 보여 준다 */
+.insbar{border-radius:14px;padding:10px 13px;font-size:13px;line-height:1.45;background:#F1F5F9;color:#334155;border:1px solid var(--line)}
+.insbar b{display:block;font-size:14px;color:var(--ink)}
+.hcard .k{align-items:center}
+.hcard .k .amt b{font-size:16px}
+.insb{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;background:#F1F5F9;color:#334155}
+.hcard .kx{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-top:4px}
+#insSeg{margin-bottom:8px}
+#insSeg button{min-height:36px;font-size:13.5px}
+.costnote{margin-top:8px;font-size:12.5px;color:var(--sub)}
+.parts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.parts button svg.i{width:28px;height:28px}
+.map{height:auto!important;flex:1 0 352px!important;min-height:352px;background:#EEF1F5!important;touch-action:none}
+.mapin{position:absolute;inset:0;transform-origin:0 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.mapin.drag{cursor:grabbing}
+.map svg{display:block}
+.mapctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,.18);overflow:hidden}
+.mapctl button{width:36px;height:36px;font-size:18px;font-weight:700;color:#334155}
+.mapctl button:disabled{color:#CBD5E1;cursor:default}
+.mapctl button+button{border-top:1px solid var(--line)}
+.maploc{position:absolute;right:10px;top:94px;width:36px;height:36px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.18);display:grid;place-items:center;color:var(--blue)}
+.mapcard{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:14px;border:2px solid var(--blue);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;box-shadow:0 6px 16px rgba(15,23,42,.18)}
+.mapcard b{display:block;font-size:14.5px}.mapcard small{display:block;font-size:12px;color:var(--sub)}
+.mapcard .mc-p{text-align:right;flex:none}
+.maphint{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.9);border-radius:99px;padding:4px 10px;font-size:11.5px;color:#475569;pointer-events:none}
+</style>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+// [건강보험 적용 기준, 보험 없을 때 기준] — 예시 금액
+var P=[['약 5천~8천 원','약 2만~3만 원'],['약 4천~7천 원','약 1만 8천~2만 8천 원'],['약 5천~8천 원','약 2만~3만 원']];
+var ins=true;
+var chip=$$('#s04 .filt .fchip').filter(function(b){return b.textContent.trim()==='보험 적용'})[0];
+var cards=$$('#hlist .hcard');
+if(!chip||cards.length!==3)return;
+// 필터는 목록/지도 줄 아래로. 금액 기준 설명은 늘 띄우지 않고, 바꿀 때만 잠깐 알려 준다
+var filt=$('#s04 .filt'),sortbar=$('#s04 .sortbar');sortbar.parentNode.insertBefore(filt,sortbar.nextSibling);
+var tmr;function say(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){t.classList.remove('on')},2600)}
+cards.forEach(function(c){var x=document.createElement('div');x.className='kx';c.appendChild(x)});
+var cost=$('#s05 .cost'),mine=cost.querySelector('.mine'),oth=cost.querySelector('.o');
+var seg=document.createElement('div');seg.className='seg';seg.id='insSeg';seg.setAttribute('role','group');seg.setAttribute('aria-label','금액 기준');
+seg.innerHTML='<button data-ins="1">건강보험 적용</button><button data-ins="0">보험 없이</button>';
+cost.parentNode.insertBefore(seg,cost);
+var note=document.createElement('div');note.className='costnote';note.textContent='예상 금액이에요. 실제 진료비는 진료 내용에 따라 달라져요.';cost.parentNode.insertBefore(note,cost.nextSibling);
+var whyIns=$$('#s05 .why span').filter(function(s){return s.textContent.indexOf('건강보험')>-1})[0];
+function render(){
+ var L=ins?'건강보험 적용 기준':'보험 없이 기준',L2=ins?'보험 없이 낼 때':'건강보험 적용할 때';
+ chip.classList.toggle('on',ins);chip.setAttribute('aria-pressed',ins);
+ cards.forEach(function(c,i){var p=P[i],k=c.querySelector('.k'),x=c.querySelector('.kx');
+  k.innerHTML='<span class="vn">예상 내 부담<em class="insb">'+L+'</em></span><span class="amt"><b>'+p[ins?0:1]+'</b></span>';
+  x.innerHTML='<span>'+L2+'</span><span>'+p[ins?1:0]+'</span>'});
+ $$('.mp').forEach(function(t){t.textContent=P[+t.getAttribute('data-h')][ins?0:1]});
+ var mc=$('.mapcard');if(mc)mc.querySelector('.mc-l').textContent=L;
+ $$('#insSeg button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-ins')==='1')===ins)});
+ mine.querySelector('small').textContent=ins?'건강보험 적용 기준':'보험 없이 기준';mine.querySelector('b').textContent=P[0][ins?0:1];
+ oth.querySelector('small').textContent=L2;oth.querySelector('b').textContent=P[0][ins?1:0];
+ if(whyIns)whyIns.hidden=!ins;
+}
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ if(e.target.closest('.fchip')===chip){ins=chip.classList.contains('on');render();say(ins?'건강보험 적용 기준 금액으로 보여 드려요 · 진료비의 약 30%':'보험 없이 낼 때 기준 금액으로 보여 드려요 · 진료비 전체');return}
+ var b=e.target.closest('#insSeg button');if(b){ins=b.getAttribute('data-ins')==='1';render();return}
+ var st=e.target.closest('#stay>button');if(st){ins=st.dataset.k!=='e';render()}
+});
+render();
+
+// ---- 지도: 끌어서 이동, ＋/－ 확대·축소, 내 위치로
+var hm=$('#hmap'),inr=$('#mapin');
+if(hm&&inr){
+ var Z=[1,1.3,1.7,2.2],zi=1,tx=0,ty=0,ready=false;
+ function dims(){var W=hm.clientWidth||362,H=hm.clientHeight||352,k=Math.max(W/362,H/360);return {W:W,H:H,k:k,ox:(W-362*k)/2,oy:(H-360*k)/2}}
+ function apply(){var d=dims(),s=Z[zi];tx=Math.min(0,Math.max(d.W-d.W*s,tx));ty=Math.min(0,Math.max(d.H-d.H*s,ty));
+  inr.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+  $('#mapZi').disabled=zi===Z.length-1;$('#mapZo').disabled=zi===0}
+ function centerOn(x,y){var d=dims(),s=Z[zi];tx=d.W/2-(d.ox+x*d.k)*s;ty=d.H/2-(d.oy+y*d.k)*s;apply()}
+ function zoom(n){var d=dims(),s0=Z[zi];n=Math.max(0,Math.min(Z.length-1,n));if(n===zi)return;
+  var cx=(d.W/2-tx)/s0,cy=(d.H/2-ty)/s0;zi=n;tx=d.W/2-cx*Z[zi];ty=d.H/2-cy*Z[zi];apply()}
+ function init(){if(ready||!hm.clientWidth)return;ready=true;centerOn(182,160)}
+ $('#mapZi').addEventListener('click',function(){init();zoom(zi+1)});
+ $('#mapZo').addEventListener('click',function(){init();zoom(zi-1)});
+ $('#mapLoc').addEventListener('click',function(){init();if(zi<1)zi=1;centerOn(150,204)});
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#viewSeg button'))setTimeout(init,0)});
+ var drag=null,moved=false;
+ inr.addEventListener('pointerdown',function(e){init();var r=hm.getBoundingClientRect();
+  drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty,f:(hm.offsetWidth/r.width)||1};moved=false;inr.classList.add('drag')});
+ window.addEventListener('pointermove',function(e){if(!drag)return;var dx=(e.clientX-drag.x)*drag.f,dy=(e.clientY-drag.y)*drag.f;
+  if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){tx=drag.tx+dx;ty=drag.ty+dy;apply();e.preventDefault()}},{passive:false});
+ function end(){if(drag){drag=null;inr.classList.remove('drag')}}
+ window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+ // 끌다가 손을 뗄 때 병원 표시가 눌리지 않게
+ window.addEventListener('click',function(e){if(moved&&e.target.closest&&e.target.closest('#mapin')){e.stopPropagation();e.preventDefault();moved=false}},true);
+ inr.addEventListener('dragstart',function(e){e.preventDefault()});
+ apply();
+}
+})();
+</script>
+</body>
+</html>
