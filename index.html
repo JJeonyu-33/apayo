@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아파요 프로토타입 r6 · iPhone 17 Pro</title>
-<meta name="claude:search" content="아파요(Apayo) 앱 프로토타입 r6를 아이폰 17 프로 화면 크기와 틀에 맞춘 판입니다. 한국에 사는 외국인이 증상 확인, 병원 찾기, 진료 통역, 약국, 복약 안내까지 따라가 보는 14개 화면을 휴대폰 틀 안에서 눌러 볼 수 있습니다. 파란색 중심의 모바일 앱 목업, 클릭형 시안입니다.">
+<title>아파요 프로토타입 r7 · iPhone 17 Pro</title>
+<meta name="claude:search" content="아파요(Apayo) 앱 프로토타입 r7을 아이폰 17 프로 화면 크기와 틀에 맞춘 판입니다. 한국에 사는 외국인이 증상 확인, 병원 찾기, 진료 통역, 약국, 복약 안내까지 따라가 보는 14개 화면을 휴대폰 틀 안에서 눌러 볼 수 있습니다. 파란색 중심의 모바일 앱 목업, 클릭형 시안입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -110,7 +110,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 <div class="stage">
 <nav class="idx" id="idx">
 <h1>아파요 프로토타입</h1>
-<p>r6 · 2026.12.04 · 초기화 기능 추가<br>화면 예시 데이터는 가상입니다.</p>
+<p>r7 · 2026.12.10 · 개선안 4건 · 언어 전환<br>화면 예시 데이터는 가상입니다.</p>
 </nav>
 
 <div class="phone" id="phone">
@@ -138,11 +138,11 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 <section class="scr" id="s01" data-t="01 시작 설정" data-g="공통">
  <div class="top"><div class="prog"><i class="on"></i><i></i> 1 / 2 처음 설정</div><button class="lang"><svg class="i" style="width:16px;height:16px"><use href="#i-globe"/></svg>한국어</button></div>
  <div class="body">
-  <div><div class="hero1">아파요에<br>오신 걸 환영해요</div><div class="vn">Chào mừng bạn đến với Apayo</div></div>
+  <div><div class="hero1" data-tx>아파요에<br>오신 걸 환영해요</div><div class="vn" data-koonly>Chào mừng bạn đến với Apayo</div></div>
   <div><div class="h3">내 언어 <em>통역·번역 기준 · 화면 언어도 같이 바뀌어요</em></div>
    <div class="lgrid" data-one>
-    <button class="chip on">Tiếng Việt</button><button class="chip">English</button><button class="chip">中文</button>
-    <button class="chip">Монгол</button><button class="chip">O‘zbek</button><button class="chip">+ 더 보기</button></div></div>
+    <button class="chip on" data-lang="vi" data-noi18n>Tiếng Việt</button><button class="chip" data-noi18n data-toast="이 프로토타입은 한국어·베트남어·중국어·몽골어 화면만 있어요">English</button><button class="chip" data-lang="zh" data-noi18n>中文</button>
+    <button class="chip" data-lang="mn" data-noi18n>Монгол</button><button class="chip" data-noi18n data-toast="이 프로토타입은 한국어·베트남어·중국어·몽골어 화면만 있어요">O‘zbek</button><button class="chip" data-toast="이 프로토타입은 한국어·베트남어·중국어·몽골어 화면만 있어요">+ 더 보기</button></div></div>
   <div><div class="h3">한국에 어떻게 머무르고 있나요? <em>비자를 몰라도 괜찮아요</em></div>
    <div class="stay" id="stay">
     <button class="on" data-k="a"><b>유학·어학연수</b><small>D-2 · D-4</small></button>
@@ -154,7 +154,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
    </div></div>
   <div class="rec" id="rec"><b id="recT">국민건강보험 가입 대상이에요</b><p id="recP">외국인등록을 하면 바로 적용돼요. 병원·약국에서 외국인등록증만 보여 주면 돼요.</p>
    <div class="row"><button data-go="s02">맞아요</button><button class="alt" data-toast="보험 종류를 직접 고를 수 있어요 (프로토타입에서는 생략)">다르게 선택</button></div></div>
-  <div class="vn" style="text-align:center">알레르기·복용약은 나중에 <b>마이</b>에서 입력해도 돼요</div>
+  <div class="vn" style="text-align:center" data-tx>알레르기·복용약은 나중에 <b>마이</b>에서 입력해도 돼요</div>
  </div>
  <div class="foot"><button class="cta" data-go="s02">시작하기</button></div>
 </section>
@@ -218,8 +218,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
  <div class="top"><h2 class="logo">Apayo <small>아파요</small></h2>
   <button class="lang" data-sheet="shLang"><svg class="i" style="width:16px;height:16px"><use href="#i-globe"/></svg>한국어 ▾</button></div>
  <div class="body">
-  <div class="big" id="hero"><div class="hi">Linh님, 안녕하세요</div><h3>어디가 아프세요?</h3><div class="s">증상을 말하면 맞는 진료과와<br>보험 되는 가까운 병원을 찾아드려요</div>
-   <div class="row"><button class="w" data-go="s03">증상으로 병원 찾기 ›</button><button class="m" data-go="s03" data-voice aria-label="음성으로 말하기"><svg class="i"><use href="#i-mic"/></svg></button></div></div>
+  <div class="big" id="hero"><div class="hi">Linh님, 안녕하세요</div><h3>어디가 아프세요?</h3><div class="s" data-tx>증상을 말하면 맞는 진료과와<br>보험 되는 가까운 병원을 찾아드려요</div>
+   <div class="row"><button class="w" data-go="s03">증상으로 병원 찾기 ›</button><button class="m" data-go="s03" data-voice><svg class="i"><use href="#i-mic"/></svg><span>증상 말하기</span></button></div></div>
   <div class="jour" id="jour" hidden>
    <div class="hd"><b id="jTitle">진행 중인 진료 여정</b><button class="more" id="jNext">이어서 하기</button></div>
    <div class="stp" id="jSteps"><div><i>1</i><span>증상 확인</span></div><div><i>2</i><span>병원 진료</span></div><div><i>3</i><span>약국</span></div><div><i>4</i><span>복약</span></div></div>
@@ -230,7 +230,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
   </div>
   <div class="feat">
    <button data-go="s06" data-pane0><span class="ic"><svg class="i"><use href="#i-card"/></svg></span><b>진료 카드</b><small>의사에게 보여주기</small></button>
-   <button data-int><span class="ic"><svg class="i"><use href="#i-mic"/></svg></span><b>AI 실시간 통역</b><small>진료실에서 바로</small></button>
+   <button data-int><span class="ic"><svg class="i"><use href="#i-talk"/></svg></span><b>AI 실시간 통역</b><small>의사 말 ⇄ 내 말을 바로 번역</small></button>
    <button data-go="s11" data-mode="auto"><span class="ic"><svg class="i"><use href="#i-cam"/></svg></span><b>처방전·약봉투</b><small>찍으면 번역</small></button>
    <button data-go="s10"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><b>약국 찾기</b><small>지금 여는 약국</small></button>
   </div>
@@ -284,7 +284,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
     <button data-l="4 · 많이"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#EA580C" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8.5 18c2-2 7-2 9 0"/><circle cx="9.5" cy="10" r=".8"/><circle cx="16.5" cy="10" r=".8"/></svg><i>4</i></button>
     <button data-l="5 · 참기 힘듦"><svg class="face" viewBox="0 0 26 26" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M8 19c2-3 8-3 10 0M8 9l3 1.5M18 9l-3 1.5"/></svg><i>5</i></button></div>
    <div class="ends"><span>조금 · Hơi đau</span><span>참기 힘듦 · Rất đau</span></div></div>
-  <div class="note red" id="redflag" hidden><svg class="i"><use href="#i-warn"/></svg><span>많이 아프면 기다리지 마세요. 숨쉬기 힘들거나 39℃ 이상이면 <b>119</b>에 전화하세요.</span></div>
+  <div class="note red" id="redflag" hidden><svg class="i"><use href="#i-warn"/></svg><span data-tx>많이 아프면 기다리지 마세요. 숨쉬기 힘들거나 39℃ 이상이면 <b>119</b>에 전화하세요.</span></div>
  </div>
  <div class="foot"><button class="cta" data-go="s04">맞는 병원 찾기</button></div>
 </section>
@@ -363,7 +363,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 <path d="M-10 170L372 140" stroke="#FFF3C4" stroke-width="18"/>
 <path d="M-10 170L372 140" stroke="#22A45D" stroke-width="2.500" stroke-dasharray="7 5" opacity=".7"/>
 </g>
-<g font-size="9" fill="#8A94A6" font-weight="500">
+<g font-size="9" fill="#8A94A6" font-weight="500" data-keep>
 <text x="14" y="166" transform="rotate(-4.500 14 166)" fill="#9A7B1F">왕십리로</text>
 <text x="300" y="54" transform="rotate(-2.500 300 54)">마장로</text>
 <text transform="translate(254 318) rotate(88)">고산자로</text>
@@ -372,14 +372,14 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 <text x="34" y="330" fill="#5B8DBD" transform="rotate(14 34 330)">청계천</text>
 <text x="284" y="121" fill="#6B62A8">성동구청</text>
 </g>
-<g font-size="9" fill="#6B7586">
+<g font-size="9" fill="#6B7586" data-keep>
 <circle cx="130" cy="126" r="3" fill="#F59E0B"/><text x="136" y="129">편의점</text>
 <circle cx="18" cy="176" r="3" fill="#B45309"/><text x="24" y="179">카페</text>
 <circle cx="210" cy="182" r="3" fill="#64748B"/><text x="216" y="185">은행</text>
 <circle cx="298" cy="170" r="3" fill="#F59E0B"/><text x="304" y="173">마트</text>
 <g transform="translate(226 124)"><rect x="-6" y="-6" width="12" height="12" rx="3" fill="#16A34A"/><path d="M0-3.500v7M-3.500 0h7" stroke="#fff" stroke-width="2"/></g><text x="235" y="134" fill="#15803D" font-weight="700">가온약국</text>
 </g>
-<g transform="translate(257 146)"><rect x="-37" y="-9" width="62" height="18" rx="9" fill="#fff" stroke="#22A45D" stroke-width="1.500"/><circle cx="-27" cy="0" r="6.500" fill="#22A45D"/><text x="-27" y="3.500" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">2</text><text x="-17" y="3.500" font-size="9.500" font-weight="700" fill="#0F172A">왕십리역</text></g>
+<g transform="translate(257 146)" data-keep><rect x="-37" y="-9" width="62" height="18" rx="9" fill="#fff" stroke="#22A45D" stroke-width="1.500"/><circle cx="-27" cy="0" r="6.500" fill="#22A45D"/><text x="-27" y="3.500" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">2</text><text x="-17" y="3.500" font-size="9.500" font-weight="700" fill="#0F172A">왕십리역</text></g>
 <path d="M150 204L151 160 178 157 176 100 204 98" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/>
 <circle cx="150" cy="204" r="20" fill="#2563EB" opacity=".14"/><circle cx="150" cy="204" r="7.500" fill="#2563EB" stroke="#fff" stroke-width="3.500"/>
 <text x="150" y="238" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle" stroke="#EEF1F5" stroke-width="3" paint-order="stroke">내 위치</text>
@@ -421,10 +421,11 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
  <div class="top"><button class="back" data-go="s04" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>가온이비인후과의원<small style="color:var(--green)">● 진료 중 · 09:00–18:30</small></h2><button class="lang">한국어</button></div>
  <div class="body">
   <div class="card"><div class="h3">나에게 맞는 이유</div><div class="why"><span>✓ 목·열 → 이비인후과</span><span>✓ 건강보험</span><span>✓ Tiếng Việt 앱 통역</span><span>✓ 지금 진료 중</span></div></div>
-  <div class="card"><div class="h3">예상 진료비 <em>의원 첫 진료 기준</em></div>
-   <div class="cost"><div class="mine"><small>내 조건 · 건강보험 있음</small><b>약 5천~8천 원</b></div><div class="o"><small>보험 없을 때</small><b>약 2만~3만 원</b></div></div>
+  <div class="card"><div class="h3">내가 낼 돈 <em>의원 첫 진료 기준 · 예상 금액</em></div>
+   <div class="paybox"><small id="payL">건강보험 적용 기준</small><b id="payB">약 5천~8천 원</b></div>
+   <div class="payo"><span id="payOL">보험이 없으면</span><span id="payOB">약 2만~3만 원</span></div>
    <div class="vn" style="margin-top:6px">약값은 약국에서 따로 내요 · Tiền thuốc trả riêng ở nhà thuốc</div></div>
-  <div class="card"><div class="h3"><span><span class="star">★</span> 4.8 외국인 후기 46개</span><em>전체 312</em></div><div style="font-size:14px">“Bác sĩ nói chậm, giải thích kỹ. Dùng app phiên dịch không sao.”</div><div class="vn">“의사가 천천히, 자세히 설명해 줬어요. 통역 앱도 괜찮았어요.” · Thu, 베트남</div></div>
+  <div class="card"><div class="h3"><span><span class="star">★</span> 4.8 외국인 후기 46개</span><em>전체 312</em></div><div style="font-size:14px" data-noi18n>“Bác sĩ nói chậm, giải thích kỹ. Dùng app phiên dịch không sao.”</div><div class="vn">“의사가 천천히, 자세히 설명해 줬어요. 통역 앱도 괜찮았어요.” · Thu, 베트남</div></div>
   <div class="kv"><div><small>거리</small><b>450m</b></div><div><small>도보</small><b>6분</b></div><div><small>지금 대기</small><b>약 15분</b></div></div>
   <details class="card" open><summary>가져갈 것 2 / 3</summary>
    <div class="chk on" data-toggle><i></i>외국인등록증 (ARC)</div>
@@ -458,17 +459,17 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
   <div class="seg" data-one data-pane="cardP"><button class="on" data-p="0">접수처에서</button><button data-p="1">진료실에서</button></div>
   <div id="cardP">
   <div class="pane on">
-   <div class="kcard"><span class="lab">접수처 직원에게</span><div class="say">처음 왔어요.<br>접수하고 싶어요.</div><div class="vn">Tôi đến lần đầu. Tôi muốn đăng ký khám.</div>
+   <div class="kcard" data-keep><span class="lab">접수처 직원에게</span><div class="say" data-keep>처음 왔어요.<br>접수하고 싶어요.</div><div class="vn">Tôi đến lần đầu. Tôi muốn đăng ký khám.</div>
     <div class="grid2"><div><small>이름</small><b>NGUYEN THI LINH</b></div><div><small>생년월일</small><b>2002. 03. 15</b></div><div><small>보험</small><b>국민건강보험</b></div><div><small>증상</small><b>목 통증 · 열</b></div></div></div>
    <div class="card"><div class="h3">접수처에서 자주 듣는 말 <em>누르면 들려줘요</em></div>
-    <button class="phr" data-toast="🔊 처음 오셨어요?"><span><b>“처음 오셨어요?”</b><small>Bạn đến lần đầu à?</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button>
-    <button class="phr" data-toast="🔊 신분증 보여주세요"><span><b>“신분증 보여주세요.”</b><small>Cho tôi xem thẻ người nước ngoài.</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button>
-    <button class="phr" data-toast="🔊 앉아서 기다려 주세요"><span><b>“앉아서 기다려 주세요.”</b><small>Mời bạn ngồi chờ.</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button></div>
+    <button class="phr" data-toast="🔊 처음 오셨어요?"><span><b data-keep>“처음 오셨어요?”</b><small>Bạn đến lần đầu à?</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button>
+    <button class="phr" data-toast="🔊 신분증 보여주세요"><span><b data-keep>“신분증 보여주세요.”</b><small>Cho tôi xem thẻ người nước ngoài.</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button>
+    <button class="phr" data-toast="🔊 앉아서 기다려 주세요"><span><b data-keep>“앉아서 기다려 주세요.”</b><small>Mời bạn ngồi chờ.</small></span><span class="sp"><svg class="i"><use href="#i-sound"/></svg></span></button></div>
   </div>
   <div class="pane">
-   <div class="kcard"><span class="lab">의사 선생님께</span><div class="say">어제부터 목이 아프고<br>열이 나요.</div><div class="vn">Tôi bị đau họng và sốt từ hôm qua.</div>
+   <div class="kcard" data-keep><span class="lab">의사 선생님께</span><div class="say" data-keep>어제부터 목이 아프고<br>열이 나요.</div><div class="vn">Tôi bị đau họng và sốt từ hôm qua.</div>
     <div class="grid2"><div><small>시작</small><b>어제 (11/25)</b></div><div><small>통증</small><b>3 / 5 · 보통</b></div><div><small>복용 중인 약</small><b>없음</b></div><div><small>체온</small><b>어젯밤 38℃</b></div></div></div>
-   <div class="allergy"><svg class="i"><use href="#i-warn"/></svg>약 알레르기 · 페니실린 계열 항생제</div>
+   <div class="allergy" data-keep><svg class="i"><use href="#i-warn"/></svg>약 알레르기 · 페니실린 계열 항생제</div>
    <div class="card"><div class="h3">자주 쓰는 문장</div><div class="row">
     <button class="chip" data-toast="🔊 천천히 말씀해 주세요">천천히 말씀해 주세요</button><button class="chip" data-toast="🔊 통역 앱을 써도 될까요?">통역 앱을 써도 될까요?</button><button class="chip" data-toast="🔊 다시 말씀해 주세요">다시 말씀해 주세요</button></div></div>
   </div></div>
@@ -489,12 +490,12 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
  <div class="top"><button class="back" data-go="s06" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>통역 전에</h2></div>
  <div class="consent">
   <div class="forme">Đưa màn hình này cho bác sĩ · 이 화면을 의사에게 보여 주세요</div>
-  <div class="ask">선생님,<br>AI 통역 앱을<br>써도 될까요?</div>
-  <ul><li><svg class="i"><use href="#i-lock"/></svg><span>음성은 <b>저장되지 않고</b> 번역에만 쓰여요.</span></li>
+  <div class="ask" data-keep>선생님,<br>AI 통역 앱을<br>써도 될까요?</div>
+  <ul data-keep><li><svg class="i"><use href="#i-lock"/></svg><span>음성은 <b>저장되지 않고</b> 번역에만 쓰여요.</span></li>
    <li><svg class="i"><use href="#i-mic"/></svg><span>버튼을 누를 때만 들어요. 누가 말하는지 표시돼요.</span></li>
    <li><svg class="i"><use href="#i-check"/></svg><span>번역 내용은 환자 휴대폰에만 남아요.</span></li></ul>
  </div>
- <div class="foot" style="flex-direction:column"><button class="cta" data-go="s08">네, 괜찮아요</button><button class="ghost" style="width:100%" data-go="s06">아니요 · 진료 카드로 할게요</button></div>
+ <div class="foot" style="flex-direction:column"><div class="vn" style="text-align:center">의사가 아래 버튼을 누르면 바로 통역이 시작돼요</div><button class="cta" data-go="s08" data-keep><svg class="i"><use href="#i-mic"/></svg>네, 괜찮아요 · 통역 시작</button><button class="ghost" style="width:100%" data-go="s06" data-keep>아니요 · 진료 카드로 할게요</button></div>
 </section>
 
 <!-- 08 실시간 통역 -->
@@ -527,8 +528,8 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
   <button class="check" data-toast="🔊 “제가 이해한 게 맞나요? 다른 항생제를 3일 먹으면 되나요?”">✓ 제가 이해한 게 맞나요?</button>
  </div>
  <div class="row" style="padding:0 16px"><button class="chip" data-toast="🔊 다시 말씀해 주세요">다시 말해 주세요</button><button class="chip" data-toast="🔊 천천히 말씀해 주세요">천천히 말해 주세요</button></div>
- <div class="ptt"><button class="doc" id="pttDoc"><svg class="i"><use href="#i-mic"/></svg>의사 말하기<small>누르고 말하기 · 한국어</small></button><button class="mine" id="pttMe"><svg class="i"><use href="#i-mic"/></svg>내가 말하기<small>Nhấn giữ để nói</small></button></div>
- <div class="foot"><button class="cta" style="background:#0F172A" data-go="s09">진료 끝 · 요약 보기</button></div>
+ <div class="ptt"><button class="doc" id="pttDoc" data-keep><svg class="i"><use href="#i-mic"/></svg>의사 말하기<small>누르고 말하기 · 한국어</small></button><button class="mine" id="pttMe"><svg class="i"><use href="#i-mic"/></svg>내가 말하기<small>Nhấn giữ để nói</small></button></div>
+ <div class="foot"><button class="cta" style="background:#0F172A" data-go="s09">진료 끝 · 오늘의 진단 보기</button></div>
 </section>
 
 <!-- 09 진료 요약 -->
@@ -545,14 +546,14 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
 </style>
 <section class="scr" id="s09" data-t="09 진료 요약" data-g="② 진료실 언어 지원" data-tab="2">
  <div class="top"><button class="back" data-go="s08" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button><h2>진료 요약<small>11월 26일 · 가온이비인후과의원</small></h2><button class="lang">한국어</button></div>
+ <div class="dxpin"><div class="dx"><div class="dxk">오늘의 진단 · Chẩn đoán hôm nay</div><h3>인후염 · Viêm họng</h3><p>Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ. · 약 먹고 쉬면 며칠 안에 좋아져요.</p></div></div>
  <div class="body">
-  <div class="dx"><div style="font-size:12.5px;opacity:.85">진단 · Chẩn đoán</div><h3>인후염 · Viêm họng</h3><p>Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ. · 약 먹고 쉬면 며칠 안에 좋아져요.</p></div>
-  <div class="card"><div class="h3">의사가 한 말</div><ol class="said">
+  <div class="card"><div class="h3">의사가 한 말</div><ol class="said" data-keep>
    <li><span>항생제는 좋아져도 <b>끝까지</b> 드세요.<br><span class="vn">Uống hết kháng sinh dù đã đỡ.</span></span></li>
    <li><span>따뜻한 물을 자주 마시고 목을 쉬게 하세요.<br><span class="vn">Uống nước ấm, hạn chế nói nhiều.</span></span></li>
    <li><span><b>3일 뒤</b>에도 열이 나면 다시 오세요.<br><span class="vn">Sau 3 ngày còn sốt thì quay lại.</span></span></li></ol></div>
   <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>진료비 · 건강보험</small><b>6,400원 결제</b></div><div><small>처방</small><b>약 3종 · 3일분</b></div></div>
-  <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span><b>약은 병원이 아니라 약국에서 받아요.</b> 처방전을 들고 3일 안에 가세요. · Mang đơn thuốc ra nhà thuốc trong 3 ngày.</span></div>
+  <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span data-tx><b>약은 병원이 아니라 약국에서 받아요.</b> 처방전을 들고 3일 안에 가세요. · Mang đơn thuốc ra nhà thuốc trong 3 ngày.</span></div>
   <div class="card tog"><span><b>대화 내용 저장</b><br><span class="vn">내 휴대폰에만 · 음성은 저장 안 함</span></span><button class="sw" data-sw aria-label="대화 내용 저장"></button></div>
  </div>
  <div class="foot"><button class="ghost" data-go="s11" data-mode="rx"><svg class="i"><use href="#i-cam"/></svg>처방전 찍기</button><button class="cta" style="flex:1.4" data-go="s10"><svg class="i"><use href="#i-pin"/></svg>가까운 약국 찾기</button></div>
@@ -580,7 +581,7 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
    <div class="acts"><button data-toast="📞 02-123-4567 · 약이 있는지 먼저 물어보세요"><svg class="i"><use href="#i-phone"/></svg>전화</button><button class="p" data-toast="지도 앱으로 길찾기를 열어요"><svg class="i"><use href="#i-pin"/></svg>길찾기</button></div></div>
   <div class="pcard"><div class="t">온누리약국 <span style="color:var(--green);font-size:13px">영업 중</span></div><div class="vn">300m 도보 4분 · 22:00까지</div><div><span class="tag">처방 조제</span><span class="tag g">야간</span></div>
    <div class="acts"><button data-toast="📞 02-987-6543"><svg class="i"><use href="#i-phone"/></svg>전화</button><button class="p" data-toast="지도 앱으로 길찾기를 열어요"><svg class="i"><use href="#i-pin"/></svg>길찾기</button></div></div>
-  <div class="show"><span class="tag">약사에게 보여 주기</span><div class="say">이 처방전으로 약을 받고 싶어요.</div><div class="vn">Tôi muốn lấy thuốc theo đơn này. · 페니실린 알레르기 있어요.</div></div>
+  <div class="show"><span class="tag">약사에게 보여 주기</span><div class="say" data-keep>이 처방전으로 약을 받고 싶어요.</div><div class="vn">Tôi muốn lấy thuốc theo đơn này. · 페니실린 알레르기 있어요.</div></div>
  </div>
  <div class="foot"><button class="cta" data-go="s11" data-mode="bag"><svg class="i"><use href="#i-cam"/></svg>약 받았어요 · 약봉투 찍기</button></div>
 </section>
@@ -611,10 +612,10 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
  <div class="vf">
   <div class="seg" data-one id="camMode"><button class="on" data-m="auto">자동</button><button data-m="rx">처방전</button><button data-m="bag">약봉투</button></div>
   <div class="stagev"><span class="det" id="det">✓ 처방전으로 알아봤어요</span>
-   <div class="frame rx" id="frame"><div class="doc rx" id="docv"><span>처 방 전</span><i class="b"></i><i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:50%"></i></div></div></div>
+   <div class="frame rx" id="frame"><div class="doc rx" id="docv" data-keep><span>처 방 전</span><i class="b"></i><i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:50%"></i></div></div></div>
   <div class="hint" id="hint">A4 처방전 전체가 틀 안에 들어오게 · 밝은 곳에서 찍어 주세요</div>
   <div class="which" id="which"><b>어떤 종이를 찍나요? · Bạn đang chụp giấy gì?</b>
-   <div class="two"><div><b>처방전 · Đơn thuốc</b>병원에서 받은 A4 종이.<br>약국에 가기 <strong>전</strong>에 찍으면 약 이름과 약국을 찾아요.</div><div><b>약봉투 · Túi thuốc</b>약국에서 받은 봉투나 안내문.<br>약을 받은 <strong>후</strong>에 찍으면 먹는 법과 알림을 만들어요.</div></div></div>
+   <div class="two"><div data-tx><b>처방전 · Đơn thuốc</b>병원에서 받은 A4 종이.<br>약국에 가기 <strong>전</strong>에 찍으면 약 이름과 약국을 찾아요.</div><div data-tx><b>약봉투 · Túi thuốc</b>약국에서 받은 봉투나 안내문.<br>약을 받은 <strong>후</strong>에 찍으면 먹는 법과 알림을 만들어요.</div></div></div>
   <div class="shut"><button class="sm" data-toast="사진첩에서 고르기 (프로토타입에서는 예시 사진)"><span><svg class="i"><use href="#i-cam"/></svg></span>사진첩</button>
    <button class="btn" id="shutter" aria-label="찍기"></button>
    <button class="sm" data-toast="플래시 켬"><span>⚡</span>플래시</button></div>
@@ -640,18 +641,19 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
 <section class="scr" id="s12" data-t="12 읽은 내용 확인" data-g="③ 약국·복약·기록">
  <div class="top"><button class="back" data-go="s11" aria-label="다시 찍기"><svg class="i"><use href="#i-back"/></svg></button><h2>이렇게 읽었어요<small>App đã đọc như sau · 틀린 곳이 있으면 고쳐 주세요</small></h2></div>
  <div class="body">
+  <div class="kindq"><span><small id="kqL">처방전으로 읽었어요</small><b id="kqQ">약봉투인가요?</b></span><button id="kqBtn">약봉투로 다시 읽기</button></div>
   <div class="vbox" id="vRx">
    <div class="card rhd"><span class="thumb"><i></i><i></i><i></i><i style="width:60%"></i><i></i></span><span><span class="tag">처방전 · Đơn thuốc</span><b>가온이비인후과의원</b><small>11/26 발행 · 약 3종 · 3일분</small></span></div>
-   <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span><b>약국에 가져갈 수 있는 기간: 2일 남음 (11/28까지).</b> 처방전 원본 종이를 꼭 가져가세요.</span></div>
+   <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span data-tx><b>약국에 가져갈 수 있는 기간: 2일 남음 (11/28까지).</b> 처방전 원본 종이를 꼭 가져가세요.</span></div>
    <div class="card"><div class="h3">처방된 약 <em>원문 · 번역</em></div>
-    <div class="rl"><span><b>타이레놀정 500mg</b><small>Hạ sốt, giảm đau · 1정 · 하루 3번</small></span><button data-toast="원본 사진에서 이 줄을 보여 줘요">원본</button></div>
-    <div class="rl"><span><b>록소닌정</b><small>Kháng viêm · 1정 · 하루 3번</small></span><button data-toast="원본 사진에서 이 줄을 보여 줘요">원본</button></div>
-    <div class="rl warn"><span><span class="flag">⚠ 글자가 흐려요 · 확인 필요</span><b>세○클러캡슐 250mg ?</b><small>Kháng sinh · 1캡슐 · 하루 3번</small></span><button data-toast="흐린 글자를 직접 고치거나 약사에게 확인해요">고치기</button></div></div>
-   <div class="note blue"><svg class="i"><use href="#i-check"/></svg><span>알레르기와 비교했어요: <b>페니실린 계열 약 없음</b>. 흐린 약은 약사에게 한 번 더 확인하세요.</span></div>
+    <div class="rl"><span><b data-keep>타이레놀정 500mg</b><small>Hạ sốt, giảm đau · 1정 · 하루 3번</small></span><button data-toast="원본 사진에서 이 줄을 보여 줘요">원본</button></div>
+    <div class="rl"><span><b data-keep>록소닌정</b><small>Kháng viêm · 1정 · 하루 3번</small></span><button data-toast="원본 사진에서 이 줄을 보여 줘요">원본</button></div>
+    <div class="rl warn"><span><span class="flag">⚠ 글자가 흐려요 · 확인 필요</span><b data-keep>세○클러캡슐 250mg ?</b><small>Kháng sinh · 1캡슐 · 하루 3번</small></span><button data-toast="흐린 글자를 직접 고치거나 약사에게 확인해요">고치기</button></div></div>
+   <div class="note blue"><svg class="i"><use href="#i-check"/></svg><span data-tx>알레르기와 비교했어요: <b>페니실린 계열 약 없음</b>. 흐린 약은 약사에게 한 번 더 확인하세요.</span></div>
   </div>
   <div class="vbox" id="vBag">
    <div class="card rhd"><span class="thumb bag"><i></i><i></i><i style="width:60%"></i></span><span><span class="tag">약봉투 · Túi thuốc</span><b>가온약국</b><small>11/26 조제 · 3일분 · 한 봉지에 3알</small></span></div>
-   <div class="note green" style="background:var(--greenS);color:#14532D"><svg class="i"><use href="#i-check"/></svg><span>찍어 둔 <b>처방전과 같은 약이에요</b> (3종 일치)</span></div>
+   <div class="note green" style="background:var(--greenS);color:#14532D"><svg class="i"><use href="#i-check"/></svg><span data-tx>찍어 둔 <b>처방전과 같은 약이에요</b> (3종 일치)</span></div>
    <div class="card"><div class="h3">먹는 법 <em>Cách uống</em></div>
     <div class="how"><div>언제<b>하루 3번</b>아침·점심·저녁</div><div>시간<b>식후 30분</b>밥 먹고 30분 뒤</div><div>기간<b>3일</b>11/26–11/28</div></div></div>
    <div class="card"><div class="h3">한 봉지에 든 약</div>
@@ -682,12 +684,12 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
   <div class="seg" data-one id="medLang"><button data-ml="vn">Tiếng Việt</button><button data-ml="ko">한국어</button><button class="on" data-ml="both">함께 보기</button></div>
   <div class="card"><div class="h3">오늘 먹을 약 <em>1 / 3 완료</em></div>
    <div class="day"><div class="done">아침<b>✓ 먹었어요</b>식후 30분</div><div class="next">점심<b>13:30</b>알림</div><div>저녁<b>19:30</b>알림</div></div>
-   <div class="vn" style="margin-top:8px">식후 30분 = <b>밥 먹고 30분 뒤</b> · Ăn xong 30 phút rồi uống</div></div>
+   <div class="vn" style="margin-top:8px" data-tx>식후 30분 = <b>밥 먹고 30분 뒤</b> · Ăn xong 30 phút rồi uống</div></div>
   <div class="card"><div class="h3">한 번에 먹는 약 3종 <button style="color:var(--blue2);font-weight:700;font-size:13px" data-go="s11" data-mode="bag">다시 찍기</button></div>
-   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko">해열·진통제</b><span class="vn ml-vn">Hạ sốt, giảm đau · làm hết sốt và đau họng</span></span><span class="q">1정<br>하루 3번</span></div>
-   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko">소염제</b><span class="vn ml-vn">Kháng viêm · giảm sưng họng</span></span><span class="q">1캡슐<br>하루 3번</span></div>
-   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko">항생제 <span class="tag" style="font-size:11px">페니실린 계열 아님 ✓</span></b><span class="vn ml-vn">Kháng sinh · uống hết 3 ngày dù đã đỡ</span></span><span class="q">1정<br>하루 3번</span></div></div>
-  <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span>먹는 동안 <b>술 금지</b>, 졸릴 수 있어요. · Không uống rượu, có thể buồn ngủ.</span></div>
+   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko" data-keep>해열·진통제</b><span class="vn ml-vn">Hạ sốt, giảm đau · làm hết sốt và đau họng</span></span><span class="q">1정<br>하루 3번</span></div>
+   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko" data-keep>소염제</b><span class="vn ml-vn">Kháng viêm · giảm sưng họng</span></span><span class="q">1캡슐<br>하루 3번</span></div>
+   <div class="med"><span class="pi"><svg class="i"><use href="#i-pill"/></svg></span><span><b class="ml-ko"><span data-keep>항생제</span> <span class="tag" style="font-size:11px">페니실린 계열 아님 ✓</span></b><span class="vn ml-vn">Kháng sinh · uống hết 3 ngày dù đã đỡ</span></span><span class="q">1정<br>하루 3번</span></div></div>
+  <div class="note amb"><svg class="i"><use href="#i-warn"/></svg><span data-tx>먹는 동안 <b>술 금지</b>, 졸릴 수 있어요. · Không uống rượu, có thể buồn ngủ.</span></div>
  </div>
  <div class="foot"><button class="ghost" data-toast="알림이 켜져 있어요 (13:30, 19:30)">🔔 알림 켜짐</button><button class="cta" style="flex:1.3" data-toast="약사에게 보여 줄 질문 문장을 만들어요">약사에게 질문</button></div>
 </section>
@@ -707,7 +709,7 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
  <div class="body">
   <div class="pf"><span class="av">L</span><span><b>Nguyen Linh</b><small>24세 · 여 · 유학(D-2) · Tiếng Việt</small></span></div>
   <div class="card"><div class="li"><span>언어 · 체류</span><b>Tiếng Việt · 유학(D-2)</b></div><div class="li"><span>건강보험</span><b>국민건강보험 (지역가입)</b></div><div class="li"><span>약 알레르기</span><b style="color:var(--red)" class="alg">⚠ 페니실린</b><button class="alg0" hidden style="color:var(--blue2);font-weight:700" data-toast="알레르기를 입력해요 (민감정보 동의 후 저장)">+ 입력하기</button></div><div class="li"><span>복용 중인 약 · 만성 질환</span><b>없음</b></div><div class="li"><span>비상 연락처</span><b class="alg">1명 등록됨</b><button class="alg0" hidden style="color:var(--blue2);font-weight:700" data-toast="비상 연락처를 추가해요">+ 추가하기</button></div></div>
-  <div class="note blue"><svg class="i"><use href="#i-lock"/></svg><span><b>건강 정보는 내 휴대폰에만 저장돼요.</b> 알레르기·질환은 민감정보라서 입력할 때 따로 동의를 받아요. 언제든 지울 수 있어요.</span></div>
+  <div class="note blue"><svg class="i"><use href="#i-lock"/></svg><span data-tx><b>건강 정보는 내 휴대폰에만 저장돼요.</b> 알레르기·질환은 민감정보라서 입력할 때 따로 동의를 받아요. 언제든 지울 수 있어요.</span></div>
   <div class="card tog"><span><b>진료 카드에 자동으로 넣기</b><br><span class="vn">알레르기·복용약을 의사에게 함께 보여 줘요</span></span><button class="sw on" data-sw aria-label="진료 카드에 넣기"></button></div>
   <div class="card emp2" hidden><div class="h3">진료 기록</div><div class="vn">아직 진료 기록이 없어요. 진료가 끝나면 요약이 여기에 저장돼요.</div></div>
   <div class="card recs"><div class="h3">진료 기록 <em>기기에만 저장</em></div>
@@ -741,7 +743,7 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
  <span class="grab"></span><h3>119 응급 · 의료상담</h3>
  <div class="vn">24시간 · 구급차, 응급처치 안내, 지금 여는 병원·약국 안내</div>
  <button class="call" data-toast="📞 119에 전화를 걸어요 (프로토타입)"><svg class="i"><use href="#i-phone"/></svg>119 전화하기</button>
- <div class="say119"><span class="tag r">전화하면 이렇게 말하세요</span><b>“외국인이에요. 베트남어 통역 부탁해요.”</b><span class="vn">Tôi là người nước ngoài. Xin cho tôi phiên dịch tiếng Việt.</span>
+ <div class="say119"><span class="tag r">전화하면 이렇게 말하세요</span><b data-keep>“외국인이에요. 베트남어 통역 부탁해요.”</b><span class="vn">Tôi là người nước ngoài. Xin cho tôi phiên dịch tiếng Việt.</span>
   <button class="chip" style="margin-top:8px" data-toast="🔊 외국인이에요. 베트남어 통역 부탁해요.">🔊 대신 읽어 주기</button></div>
  <div class="say119"><span class="tag g">지금 위치</span><b style="font-size:16px">서울 성동구 왕십리로 222 근처</b><span class="vn">예시 주소 · 위치 권한으로 자동 표시</span></div>
  <button class="ghost" style="width:100%" data-toast="📞 1345 외국인종합안내센터로 연결 (프로토타입)">1345 외국어 전화 통역</button>
@@ -757,10 +759,10 @@ details.card summary::after{content:"＋";color:var(--sub)}details[open].card su
 <div class="sheet" id="shLang" role="dialog" aria-label="언어">
  <span class="grab"></span><h3>언어 · Ngôn ngữ</h3>
  <div class="vn">화면 언어와 통역 언어를 바꿔요. 바로 적용돼요.</div>
- <button class="lrow" data-close data-toast="프로토타입은 한국어 화면만 있어요">Tiếng Việt <span class="vn">베트남어</span></button>
- <button class="lrow on" data-close>한국어 <span class="vn">✓ 지금 화면</span></button>
- <button class="lrow" data-close data-toast="프로토타입은 한국어 화면만 있어요">English</button>
- <button class="lrow" data-close data-toast="프로토타입은 한국어 화면만 있어요">中文</button>
+ <button class="lrow" data-close data-lang="vi"><span data-noi18n>Tiếng Việt</span><span class="vn" data-noi18n></span></button>
+ <button class="lrow" data-close data-lang="zh"><span data-noi18n>中文</span><span class="vn" data-noi18n></span></button>
+ <button class="lrow" data-close data-lang="mn"><span data-noi18n>Монгол</span><span class="vn" data-noi18n></span></button>
+ <button class="lrow on" data-close data-lang="ko"><span data-noi18n>한국어</span><span class="vn" data-noi18n></span></button>
 </div>
 <div class="sheet" id="shVoice" role="dialog" aria-label="음성 입력">
  <span class="grab"></span><h3>Tiếng Việt로 말해 주세요</h3>
@@ -840,7 +842,8 @@ function setMode(m){mode=m;$$('#camMode button').forEach(b=>b.classList.toggle('
  $('#frame').dataset.k=k}
 let kind='rx';
 function result(){kind=$('#frame').dataset.k||'rx';$('#vRx').classList.toggle('on',kind==='rx');$('#vBag').classList.toggle('on',kind==='bag');
- $('#okChk').classList.remove('on');const c=$('#rCta');c.disabled=true;c.textContent=kind==='rx'?'가까운 약국 찾기':'복약 알림 설정하기';c.removeAttribute('data-go')}
+ $('#okChk').classList.remove('on');const c=$('#rCta');c.disabled=true;c.textContent=kind==='rx'?'가까운 약국 찾기':'복약 알림 설정하기';c.removeAttribute('data-go');
+ $('#kqL').textContent=kind==='rx'?'처방전으로 읽었어요':'약봉투로 읽었어요';$('#kqQ').textContent=kind==='rx'?'약봉투인가요?':'처방전인가요?';$('#kqBtn').textContent=kind==='rx'?'약봉투로 다시 읽기':'처방전으로 다시 읽기'}
 function sheet(id){$('#dim').classList.add('on');$$('.sheet').forEach(x=>x.classList.toggle('on',x.id===id))}
 function close(){$('#dim').classList.remove('on');$$('.sheet').forEach(x=>x.classList.remove('on'))}
 function resetAll(to){try{history.replaceState(null,'','#'+to)}catch(_){}
@@ -848,6 +851,7 @@ function resetAll(to){try{history.replaceState(null,'','#'+to)}catch(_){}
  setTimeout(()=>{st='A';first=true;symDone=false;consent=false;ret=null;cur=0;hist=[];took=0;seen='rx';setMode('auto');
   $$('#chat>div').forEach((d,i)=>{if(i>4)d.remove()});close();show(to);toast('처음 상태로 돌아왔어요')},900)}
 document.addEventListener('click',e=>{
+ if(e.target.closest('#kqBtn')){e.stopPropagation();const k=kind==='rx'?'bag':'rx';seen=k;setMode(k);result();toast(k==='rx'?'처방전으로 다시 읽었어요':'약봉투로 다시 읽었어요');return}
  const rs=e.target.closest('[data-reset]');if(rs){e.stopPropagation();resetAll(rs.dataset.reset);return}
  const bk=e.target.closest('.back');if(bk&&hist.length>1){e.stopPropagation();hist.pop();const prev=hist.pop();show(prev);return}
  const tb=e.target.closest('#tabs button');if(tb){cur=[...tb.parentNode.children].indexOf(tb);hist=[];if(tb.dataset.go==='s04')root4=true}
@@ -865,7 +869,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-int]')){e.stopPropagation();show(consent?'s08':'s07');return}
  if(e.target.closest('[data-pane0]')||tb&&tb.dataset.go==='s06'){const p=tb&&tb.dataset.go==='s06'?1:0;$$('#s06 [data-pane] button').forEach((x,i)=>x.classList.toggle('on',i===p));$$('#cardP>.pane').forEach((x,i)=>x.classList.toggle('on',i===p))}
  if(e.target.closest('#startInt')){e.stopPropagation();show(consent?'s08':'s07');return}
- if(e.target.closest('#s07 .foot .cta'))consent=true;
+ if(e.target.closest('#s07 .foot .cta')){consent=true;setTimeout(()=>toast('통역을 시작했어요 · 의사가 말하면 바로 번역돼요'),350)}
  if(e.target.closest('#s08 .foot .cta')&&'AB'.includes(st))st='C';
  if(e.target.closest('#took')){e.stopPropagation();took++;$('#mdT').textContent=took===1?'다음 약 · 저녁 19:30':'오늘 약을 다 먹었어요';$('#medBadge').hidden=true;toast('✓ 점심 약을 먹었다고 기록했어요');return}
  if(e.target.closest('#jOk')){st='A';first=false;home();toast('다행이에요! 기록은 마이에 남아 있어요')}
@@ -890,7 +894,7 @@ setMode('auto');home();
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||'s01');
 (function splash(){var h=location.hash.slice(1);if(h&&h!=='s01')return;var p=document.querySelector('.phone');if(!p)return;
- var d=document.createElement('div');d.id='splash';d.setAttribute('role','img');d.setAttribute('aria-label','apayo 아파요 시작 화면');
+ var d=document.createElement('div');d.id='splash';d.setAttribute('data-noi18n','');d.setAttribute('role','img');d.setAttribute('aria-label','apayo 아파요 시작 화면');
  d.style.cssText='position:absolute;inset:0;z-index:39;background:linear-gradient(180deg,#0D1430 0%,#2A4496 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s ease;cursor:pointer';
  d.innerHTML='<div style="display:flex;align-items:flex-start;gap:6px"><span style="font-size:64px;font-weight:800;line-height:1.1;color:#fff;letter-spacing:-.5px">apayo</span><span style="position:relative;width:28px;height:28px;margin-top:10px"><i style="position:absolute;left:10px;top:0;width:8px;height:28px;background:#E4FF3C;border-radius:2px"></i><i style="position:absolute;left:0;top:10px;width:28px;height:8px;background:#E4FF3C;border-radius:2px"></i></span></div><div style="font-size:24px;font-weight:700;color:#fff;margin-top:22px">아파요</div>';
  p.appendChild(d);var gone=false;function hide(){if(gone)return;gone=true;d.style.opacity='0';setTimeout(function(){d.remove()},400)}
@@ -996,11 +1000,6 @@ if(!chip||cards.length!==3)return;
 var filt=$('#s04 .filt'),sortbar=$('#s04 .sortbar');sortbar.parentNode.insertBefore(filt,sortbar.nextSibling);
 var tmr;function say(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){t.classList.remove('on')},2600)}
 cards.forEach(function(c){var x=document.createElement('div');x.className='kx';c.appendChild(x)});
-var cost=$('#s05 .cost'),mine=cost.querySelector('.mine'),oth=cost.querySelector('.o');
-var seg=document.createElement('div');seg.className='seg';seg.id='insSeg';seg.setAttribute('role','group');seg.setAttribute('aria-label','금액 기준');
-seg.innerHTML='<button data-ins="1">건강보험 적용</button><button data-ins="0">보험 없이</button>';
-cost.parentNode.insertBefore(seg,cost);
-var note=document.createElement('div');note.className='costnote';note.textContent='예상 금액이에요. 실제 진료비는 진료 내용에 따라 달라져요.';cost.parentNode.insertBefore(note,cost.nextSibling);
 var whyIns=$$('#s05 .why span').filter(function(s){return s.textContent.indexOf('건강보험')>-1})[0];
 function render(){
  var L=ins?'건강보험 적용 기준':'보험 없이 기준',L2=ins?'보험 없이 낼 때':'건강보험 적용할 때';
@@ -1010,15 +1009,13 @@ function render(){
   x.innerHTML='<span>'+L2+'</span><span>'+p[ins?1:0]+'</span>'});
  $$('.mp').forEach(function(t){t.textContent=P[+t.getAttribute('data-h')][ins?0:1]});
  var mc=$('.mapcard');if(mc)mc.querySelector('.mc-l').textContent=L;
- $$('#insSeg button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-ins')==='1')===ins)});
- mine.querySelector('small').textContent=ins?'건강보험 적용 기준':'보험 없이 기준';mine.querySelector('b').textContent=P[0][ins?0:1];
- oth.querySelector('small').textContent=L2;oth.querySelector('b').textContent=P[0][ins?1:0];
+ $('#payL').textContent=L;$('#payB').textContent=P[0][ins?0:1];
+ $('#payOL').textContent=ins?'보험이 없으면':'건강보험이 있으면';$('#payOB').textContent=P[0][ins?1:0];
  if(whyIns)whyIns.hidden=!ins;
 }
 document.addEventListener('click',function(e){
  if(!e.target.closest)return;
  if(e.target.closest('.fchip')===chip){ins=chip.classList.contains('on');render();say(ins?'건강보험 적용 기준 금액으로 보여 드려요 · 진료비의 약 30%':'보험 없이 낼 때 기준 금액으로 보여 드려요 · 진료비 전체');return}
- var b=e.target.closest('#insSeg button');if(b){ins=b.getAttribute('data-ins')==='1';render();return}
  var st=e.target.closest('#stay>button');if(st){ins=st.dataset.k!=='e';render()}
 });
 render();
@@ -1051,6 +1048,89 @@ if(hm&&inr){
  inr.addEventListener('dragstart',function(e){e.preventDefault()});
  apply();
 }
+})();
+</script>
+<style id="r7">
+/* r7 · 사용성 테스트 개선안 4건 */
+.big .m{width:auto;min-width:78px;height:52px;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11.5px;font-weight:700;line-height:1.2;color:#fff;text-align:center}
+.big .m svg{width:20px;height:20px}
+.big.compact .m{width:auto;height:44px}
+.paybox{background:var(--blueS);border:2px solid var(--blue);border-radius:16px;padding:12px 14px}
+.paybox small{display:block;font-size:12.5px;font-weight:700;color:var(--blue2)}
+.paybox b{display:block;font-size:30px;line-height:1.25}
+.payo{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--sub);margin-top:8px;padding:0 2px}
+.kindq{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ambS);border:1px solid #F5D08A;border-radius:16px;padding:10px 12px}
+.kindq small{display:block;font-size:12.5px;color:#7C2D12}.kindq b{font-size:16px;color:#7C2D12}
+.kindq button{background:#fff;border:1px solid #E7B55C;color:var(--amb);font-weight:700;border-radius:12px;min-height:42px;padding:0 12px;font-size:13.5px;flex:none}
+.dxpin{padding:0 16px 10px;flex:none}
+.dxpin .dx{padding:13px 16px}.dxpin .dx h3{font-size:24px}.dxk{font-size:12.5px;font-weight:700;opacity:.9}
+@media (pointer:fine),(min-width:601px){.dxpin{padding-left:20px;padding-right:20px}}
+/* 언어 전환 */
+[data-ui]:not([data-ui="ko"]) [data-koonly]{display:none}
+[data-ui]:not([data-ui="ko"]) .filt{flex-wrap:wrap}
+[data-ui]:not([data-ui="ko"]) #viewSeg{width:auto!important;flex:none}
+[data-ui]:not([data-ui="ko"]) #viewSeg button{padding:0 10px;font-size:13px;white-space:nowrap}
+[data-ui]:not([data-ui="ko"]) .sortbar{gap:8px}
+:is([data-ui="vi"],[data-ui="mn"]) .cta{font-size:14.5px;padding:0 10px;text-align:center;line-height:1.25}
+:is([data-ui="vi"],[data-ui="mn"]) .ghost{font-size:14px;padding:0 8px;text-align:center;line-height:1.25}
+:is([data-ui="vi"],[data-ui="mn"]) .big .w{font-size:14.5px;padding:0 8px;text-align:center;line-height:1.2}
+:is([data-ui="vi"],[data-ui="mn"]) .kindq button{white-space:normal;max-width:150px;line-height:1.25;padding:6px 10px}
+:is([data-ui="vi"],[data-ui="mn"]) .paybox b{font-size:24px}
+</style>
+<script id="i18n-data" type="application/json">{"1 / 2 처음 설정":["1 / 2 Thiết lập ban đầu","1 / 2 初始设置","1 / 2 Эхний тохиргоо"],"아파요에<br>오신 걸 환영해요":["Chào mừng bạn<br>đến với Apayo","欢迎使用<br>아파요","Apayo-д<br>тавтай морил"],"Chào mừng bạn đến với Apayo":[null,"欢迎来到 Apayo","Apayo-д тавтай морилно уу"],"내 언어":["Ngôn ngữ của tôi","我的语言","Миний хэл"],"통역·번역 기준 · 화면 언어도 같이 바뀌어요":["Dùng để phiên dịch · Màn hình cũng đổi theo","翻译以此为准 · 界面语言也会一起切换","Орчуулгын суурь хэл · дэлгэцийн хэл ч хамт солигдоно"],"이 프로토타입은 한국어·베트남어·중국어·몽골어 화면만 있어요":["Bản thử này chỉ có màn hình tiếng Hàn, Việt, Trung và Mông Cổ","本原型只有韩语、越南语、中文、蒙古语界面","Энэ прототип зөвхөн солонгос, вьетнам, хятад, монгол хэлтэй"],"+ 더 보기":["+ Xem thêm","+ 查看更多","+ Цааш үзэх"],"한국에 어떻게 머무르고 있나요?":["Bạn đang ở Hàn Quốc theo diện nào?","在韩国的居留方式是？","Та Солонгост ямар байдлаар байгаа вэ?"],"비자를 몰라도 괜찮아요":["Không biết loại visa cũng không sao","不知道签证类型也没关系","Визээ мэдэхгүй байсан ч зүгээр"],"유학·어학연수":["Du học · Học tiếng","留学·语言研修","Суралцах · хэлний бэлтгэл"],"일하러 왔어요":["Đi làm","来工作","Ажиллахаар ирсэн"],"E-9 · E-7 등":["E-9 · E-7, v.v.","E-9 · E-7 等","E-9 · E-7 гэх мэт"],"결혼이민":["Kết hôn di trú","结婚移民","Гэрлэлтийн виз"],"영주·동포":["Vĩnh trú · Kiều bào","永住·同胞","Байнгын оршин суугч · солонгос гаралтай"],"구직·기타 장기":["Tìm việc · Dài hạn khác","求职·其他长期","Ажил хайх · бусад урт хугацаа"],"D-10 등":["D-10, v.v.","D-10 等","D-10 гэх мэт"],"여행·단기":["Du lịch · Ngắn hạn","旅行·短期","Аялал · богино хугацаа"],"국민건강보험 가입 대상이에요":["Bạn thuộc diện tham gia Bảo hiểm y tế","属于国民健康保险参保对象","Та Үндэсний эрүүл мэндийн даатгалд хамрагдана"],"외국인등록을 하면 바로 적용돼요. 병원·약국에서 외국인등록증만 보여 주면 돼요.":["Đăng ký người nước ngoài xong là được áp dụng ngay. Ở bệnh viện, nhà thuốc chỉ cần đưa thẻ người nước ngoài.","办好外国人登录后立即适用。在医院、药房出示外国人登录证即可。","Гадаад иргэний бүртгэл хийлгэмэгц шууд үйлчилнэ. Эмнэлэг, эмийн санд гадаад иргэний үнэмлэхээ л үзүүлнэ."],"맞아요":["Đúng rồi","没错","Зөв"],"보험 종류를 직접 고를 수 있어요 (프로토타입에서는 생략)":["Bạn có thể tự chọn loại bảo hiểm (bản thử bỏ qua bước này)","可以自行选择保险类型（原型中省略）","Даатгалын төрлөө өөрөө сонгож болно (прототипт алгассан)"],"다르게 선택":["Chọn khác","选其他","Өөрөөр сонгох"],"알레르기·복용약은 나중에 <b>마이<\/b>에서 입력해도 돼요":["Dị ứng và thuốc đang dùng có thể nhập sau trong <b>Hồ sơ<\/b>","过敏·在服药物可以稍后在<b>我的<\/b>里填写","Харшил, ууж буй эмээ дараа нь <b>Профайл<\/b>-д оруулж болно"],"시작하기":["Bắt đầu","开始使用","Эхлэх"],"Linh님, 안녕하세요":["Xin chào, Linh","Linh，您好","Сайн байна уу, Linh"],"어디가 아프세요?":["Bạn đau ở đâu?","哪里不舒服？","Хаана өвдөж байна вэ?"],"증상을 말하면 맞는 진료과와<br>보험 되는 가까운 병원을 찾아드려요":["Nói triệu chứng, Apayo sẽ tìm đúng chuyên khoa<br>và bệnh viện gần bạn có nhận bảo hiểm","说出症状，为您找到合适的科室<br>和能用保险的附近医院","Зовуурио хэлбэл тохирох тасаг,<br>даатгалтай ойр эмнэлгийг олж өгнө"],"증상으로 병원 찾기 ›":["Tìm bệnh viện theo triệu chứng ›","按症状找医院 ›","Зовууриар эмнэлэг хайх ›"],"증상 말하기":["Nói triệu chứng","说症状","Зовуурь хэлэх"],"진행 중인 진료 여정":["Hành trình khám đang diễn ra","进行中的就诊流程","Үргэлжилж буй үзлэгийн явц"],"이어서 하기":["Tiếp tục","继续","Үргэлжлүүлэх"],"증상 확인":["Triệu chứng","确认症状","Зовуурь"],"병원 진료":["Khám bệnh","医院就诊","Үзлэг"],"약국":["Nhà thuốc","药房","Эмийн сан"],"복약":["Uống thuốc","服药","Эм уух"],"처방전 들고 약국 가기 · 2일 남음":["Mang đơn thuốc đến nhà thuốc · còn 2 ngày","带处方去药房 · 还剩2天","Жороо аваад эмийн сан руу · 2 өдөр үлдсэн"],"다음 약 · 점심 13:30":["Thuốc tiếp theo · Trưa 13:30","下次服药 · 中午 13:30","Дараагийн эм · өдөр 13:30"],"3종 · 밥 먹고 30분 뒤":["3 loại · sau ăn 30 phút","3种 · 饭后30分钟","3 төрөл · хоол идээд 30 мин дараа"],"먹었어요":["Đã uống","吃过了","Уусан"],"좋아졌나요? 3일 뒤에도 열이 나면 다시 진료받으세요.":["Bạn đã đỡ chưa? Sau 3 ngày vẫn còn sốt thì hãy đi khám lại.","好些了吗？3天后还发烧的话，请再去就诊。","Дээрдсэн үү? 3 өдрийн дараа ч халуурвал дахин үзүүлээрэй."],"다 나았어요":["Khỏi rồi","全好了","Бүрэн эдгэсэн"],"아직 아파요":["Vẫn chưa khỏi","还不舒服","Өвдсөн хэвээр"],"진료 카드":["Thẻ khám bệnh","就诊卡","Үзлэгийн карт"],"의사에게 보여주기":["Đưa cho bác sĩ xem","给医生看","Эмчид үзүүлэх"],"AI 실시간 통역":["Phiên dịch AI trực tiếp","AI实时翻译","AI шууд орчуулга"],"의사 말 ⇄ 내 말을 바로 번역":["Dịch ngay lời bác sĩ ⇄ lời tôi","医生的话 ⇄ 我的话，即时翻译","Эмчийн үг ⇄ миний үгийг шууд орчуулна"],"처방전·약봉투":["Đơn thuốc · Túi thuốc","处方·药袋","Жор · эмийн уут"],"찍으면 번역":["Chụp là dịch","拍照即翻译","Зураг авбал орчуулна"],"약국 찾기":["Tìm nhà thuốc","找药房","Эмийн сан хайх"],"지금 여는 약국":["Nhà thuốc đang mở","正在营业的药房","Одоо ажиллаж буй эмийн сан"],"응급 상황 119 전화":["Khẩn cấp · Gọi 119","紧急情况拨打119","Яаралтай үед 119 руу залгах"],"여러 개 골라도 돼요":["Có thể chọn nhiều mục","可以多选","Хэд хэдийг сонгож болно"],"🎙 듣는 중… “Tôi bị đau họng và sốt từ hôm qua” → 목·열·어제로 정리했어요":["🎙 Đang nghe… “Tôi bị đau họng và sốt từ hôm qua” → Đã ghi: họng · sốt · hôm qua","🎙 正在听…“我从昨天开始喉咙痛、发烧” → 已整理为 喉咙·发烧·昨天","🎙 Сонсож байна… “Өчигдрөөс хоолой өвдөж, халуурч байна” → хоолой · халуун · өчигдөр гэж ангиллаа"],"Tiếng Việt로 말하기":["Nói bằng tiếng Việt","用中文说","Монголоор ярих"],"말하면 아래 항목이 자동으로 골라져요 · Nói bằng tiếng Việt":["Bạn nói, các mục bên dưới sẽ tự được chọn","说出来，下面的选项会自动选好","Ярихад доорх зүйлс автоматаар сонгогдоно"],"머리":["Đầu","头","Толгой"],"코":["Mũi","鼻子","Хамар"],"목":["Họng","喉咙","Хоолой"],"가슴":["Ngực","胸","Цээж"],"배":["Bụng","肚子","Гэдэс"],"허리·등":["Lưng","腰·背","Нуруу"],"팔":["Tay","手臂","Гар"],"다리":["Chân","腿","Хөл"],"피부":["Da","皮肤","Арьс"],"열":["Sốt","发烧","Халуун"],"오한·몸살":["Ớn lạnh","发冷·酸痛","Жихүүдэс"],"기타":["Khác","其他","Бусад"],"어떤 증상인가요?":["Triệu chứng thế nào?","是什么症状？","Ямар зовуурь байна вэ?"],"목이 아파요":["Đau họng","喉咙痛","Хоолой өвдөж байна"],"열이 나요":["Sốt","发烧","Халуурч байна"],"기침":["Ho","咳嗽","Ханиалга"],"삼키기 힘들어요":["Khó nuốt","吞咽困难","Залгихад хэцүү"],"콧물":["Sổ mũi","流鼻涕","Нус гоожих"],"언제부터 아팠나요?":["Bạn đau từ khi nào?","从什么时候开始的？","Хэзээнээс өвдсөн бэ?"],"오늘":["Hôm nay","今天","Өнөөдөр"],"어제":["Hôm qua","昨天","Өчигдөр"],"2~3일":["2–3 ngày","2~3天","2–3 өдөр"],"1주 이상":["Từ 1 tuần","1周以上","7 хоногоос дээш"],"얼마나 아파요?":["Bạn đau nhiều không?","有多疼？","Хэр их өвдөж байна вэ?"],"3 · 보통":["3 · Đau vừa","3 · 一般","3 · Дунд"],"1 · 조금":["1 · Hơi đau","1 · 轻微","1 · Бага зэрэг"],"2 · 약간":["2 · Đau nhẹ","2 · 有点","2 · Багавтар"],"4 · 많이":["4 · Đau nhiều","4 · 很疼","4 · Их"],"5 · 참기 힘듦":["5 · Rất đau","5 · 难以忍受","5 · Тэсэхийн аргагүй"],"조금 · Hơi đau":["Hơi đau","轻微疼","Бага зэрэг өвдөнө"],"참기 힘듦 · Rất đau":["Rất đau","疼得难忍","Тэсэхийн аргагүй"],"많이 아프면 기다리지 마세요. 숨쉬기 힘들거나 39℃ 이상이면 <b>119<\/b>에 전화하세요.":["Nếu đau nhiều, đừng chờ. Khó thở hoặc sốt từ 39℃ thì hãy gọi <b>119<\/b>.","很难受就不要等。呼吸困难或39℃以上，请拨打<b>119<\/b>。","Их өвдөж байвал бүү хүлээгээрэй. Амьсгалахад хэцүү эсвэл 39℃-аас дээш халуурвал <b>119<\/b> рүү залгаарай."],"맞는 병원 찾기":["Tìm bệnh viện phù hợp","查找合适的医院","Тохирох эмнэлэг хайх"],"맞는 병원":["Bệnh viện phù hợp","合适的医院","Тохирох эмнэлэг"],"내 주변":["Gần tôi","我的附近","Миний ойролцоо"],"목 통증 · 열 · 어제부터":["Đau họng · Sốt · Từ hôm qua","喉咙痛 · 发烧 · 从昨天起","Хоолой өвдөх · халуун · өчигдрөөс"],"지금 위치 기준 · 성동구":["Theo vị trí hiện tại · 성동구","按当前位置 · 성동구","Одоогийн байршлаар · 성동구"],"병원":["Bệnh viện","医院","Эмнэлэг"],"어느 과로 가야 할지 모르겠다면":["Nếu chưa biết nên khám khoa nào","不知道该看哪个科","Аль тасагт очихоо мэдэхгүй бол"],"증상으로 찾기":["Tìm theo triệu chứng","按症状查找","Зовууриар хайх"],"시작":["Bắt đầu","开始","Эхлэх"],"AI 추천 진료과":["Chuyên khoa AI gợi ý","AI推荐科室","AI-ийн санал болгох тасаг"],"이비인후과":["Tai Mũi Họng","耳鼻喉科","Чих хамар хоолой"],"Tai Mũi Họng · 또는 내과":["이비인후과 · hoặc Nội khoa (내과)","이비인후과 · 或内科 (내과)","이비인후과 · эсвэл Дотор (내과)"],"진단이 아닌 안내예요. 숨쉬기 힘들거나 39℃ 이상이면 바로 119.":["Đây là hướng dẫn, không phải chẩn đoán. Khó thở hoặc sốt từ 39℃ thì gọi 119 ngay.","这是指引，不是诊断。呼吸困难或39℃以上请立即拨打119。","Энэ бол онош биш, зөвлөмж. Амьсгалахад хэцүү эсвэл 39℃-аас дээш бол шууд 119."],"진료 중":["Đang mở","接诊中","Ажиллаж буй"],"보험 적용":["Nhận BHYT","可用保险","Даатгалтай"],"외국어 대응":["Có ngoại ngữ","外语服务","Гадаад хэлтэй"],"가까운 순":["Gần nhất","由近到远","Ойроос нь"],"3곳":["3 nơi","3家","3 газар"],"· 조건에 맞는 병원":["· bệnh viện phù hợp","· 符合条件的医院","· нөхцөлд тохирох эмнэлэг"],"목록":["Danh sách","列表","Жагсаалт"],"지도":["Bản đồ","地图","Газрын зураг"],"● 진료 중":["● Đang mở","● 接诊中","● Ажиллаж байна"],"이비인후과 · 450m 도보 6분 · 대기 약 15분":["Tai Mũi Họng · 450m đi bộ 6 phút · chờ ~15 phút","耳鼻喉科 · 450m 步行6分钟 · 等候约15分钟","Чих хамар хоолой · 450m явганаар 6 мин · хүлээлт ~15 мин"],"외국인 후기 46":["Người nước ngoài đánh giá: 46","外国人评价 46","Гадаадынхны сэтгэгдэл 46"],"건강보험":["BHYT","健康保险","ЭМД"],"앱 통역 OK":["Phiên dịch qua app","可用App翻译","Апп орчуулга OK"],"영어 진료":["Khám tiếng Anh","英语看诊","Англиар үзнэ"],"예상 내 부담":["Dự kiến bạn trả","预计自付","Миний төлөх тооцоо"],"약 5천~8천 원":["Khoảng 5.000–8.000 won","约5,000~8,000韩元","~5,000–8,000 вон"],"내과 · 700m 도보 9분 · 대기 약 30분":["Nội khoa · 700m đi bộ 9 phút · chờ ~30 phút","内科 · 700m 步行9分钟 · 等候约30分钟","Дотор · 700m явганаар 9 мин · хүлээлт ~30 мин"],"외국인 후기 21":["Người nước ngoài đánh giá: 21","外国人评价 21","Гадаадынхны сэтгэгдэл 21"],"약 4천~7천 원":["Khoảng 4.000–7.000 won","约4,000~7,000韩元","~4,000–7,000 вон"],"18:30 마감":["Đóng cửa 18:30","18:30 停诊","18:30-д хаана"],"이비인후과 · 1.1km 버스 7분 · 대기 약 10분":["Tai Mũi Họng · 1,1km xe buýt 7 phút · chờ ~10 phút","耳鼻喉科 · 1.1km 公交7分钟 · 等候约10分钟","Чих хамар хоолой · 1.1km автобусаар 7 мин · хүлээлт ~10 мин"],"외국인 후기 9":["Người nước ngoài đánh giá: 9","外国人评价 9","Гадаадынхны сэтгэгдэл 9"],"중국어 진료":["Khám tiếng Trung","中文看诊","Хятадаар үзнэ"],"내 위치":["Vị trí của tôi","我的位置","Миний байршил"],"해온내과 · 9분":["해온내과 · 9 phút","해온내과 · 9分钟","해온내과 · 9 мин"],"가온이비인후과 · 6분":["가온이비인후과 · 6 phút","가온이비인후과 · 6分钟","가온이비인후과 · 6 мин"],"450m · 도보 6분 · 대기 약 15분":["450m · đi bộ 6 phút · chờ ~15 phút","450m · 步行6分钟 · 等候约15分钟","450m · явганаар 6 мин · хүлээлт ~15 мин"],"건강보험 적용":["Áp dụng BHYT","可用健康保险","ЭМД үйлчилнэ"],"● 진료 중 · 09:00–18:30":["● Đang mở · 09:00–18:30","● 接诊中 · 09:00–18:30","● Ажиллаж байна · 09:00–18:30"],"나에게 맞는 이유":["Vì sao hợp với bạn","适合我的理由","Надад тохирох шалтгаан"],"✓ 목·열 → 이비인후과":["✓ Họng · Sốt → Tai Mũi Họng","✓ 喉咙·发烧 → 耳鼻喉科","✓ Хоолой·халуун → Чих хамар хоолой"],"✓ 건강보험":["✓ Bảo hiểm y tế","✓ 健康保险","✓ ЭМД"],"✓ Tiếng Việt 앱 통역":["✓ Phiên dịch tiếng Việt qua app","✓ 中文App翻译","✓ Монгол хэлний апп орчуулга"],"✓ 지금 진료 중":["✓ Hiện đang mở","✓ 现在接诊中","✓ Одоо ажиллаж байна"],"내가 낼 돈":["Số tiền bạn trả","我要付的钱","Миний төлөх мөнгө"],"의원 첫 진료 기준 · 예상 금액":["Khám lần đầu tại phòng khám · số tiền dự kiến","按诊所初诊计算 · 预计金额","Клиникийн анхны үзлэгээр · тооцоолсон дүн"],"건강보험 적용 기준":["Tính theo mức có BHYT","按健康保险适用计算","ЭМД-тай үед"],"보험이 없으면":["Nếu không có bảo hiểm","没有保险时","Даатгалгүй бол"],"약 2만~3만 원":["Khoảng 20.000–30.000 won","约20,000~30,000韩元","~20,000–30,000 вон"],"약값은 약국에서 따로 내요 · Tiền thuốc trả riêng ở nhà thuốc":["Tiền thuốc trả riêng ở nhà thuốc","药费在药房另付","Эмийн төлбөрийг эмийн санд тусад нь төлнө"],"4.8 외국인 후기 46개":["4.8 (46 đánh giá của người nước ngoài)","4.8 外国人评价46条","4.8 Гадаадынхны сэтгэгдэл 46"],"전체 312":["Tất cả 312","全部 312","Нийт 312"],"“의사가 천천히, 자세히 설명해 줬어요. 통역 앱도 괜찮았어요.” · Thu, 베트남":["Thu, Việt Nam","“医生讲得很慢、很详细。翻译App也不错。” · Thu, 越南","“Эмч удаан, дэлгэрэнгүй тайлбарласан. Орчуулгын апп ч гайгүй байсан.” · Thu, Вьетнам"],"거리":["Khoảng cách","距离","Зай"],"도보":["Đi bộ","步行","Явган"],"6분":["6 phút","6分钟","6 мин"],"지금 대기":["Đang chờ","当前等候","Одоогийн хүлээлт"],"약 15분":["Khoảng 15 phút","约15分钟","~15 мин"],"가져갈 것 2 / 3":["Cần mang theo 2 / 3","要带的东西 2 / 3","Авч явах зүйл 2 / 3"],"외국인등록증 (ARC)":["Thẻ người nước ngoài (ARC)","外国人登录证 (ARC)","Гадаад иргэний үнэмлэх (ARC)"],"건강보험 · 등록증으로 자동 확인돼요":["Bảo hiểm y tế · tự động xác nhận qua thẻ","健康保险 · 凭登录证自动确认","Эрүүл мэндийн даатгал · үнэмлэхээр автоматаар шалгана"],"결제 수단 · 카드나 현금, 진료 후에 내요":["Thanh toán · thẻ hoặc tiền mặt, trả sau khi khám","支付方式 · 刷卡或现金，看完病再付","Төлбөрийн хэрэгсэл · карт эсвэл бэлнээр, үзлэгийн дараа төлнө"],"한국 병원은 이렇게 진행돼요":["Khám bệnh ở Hàn Quốc diễn ra thế này","韩国医院的就诊流程","Солонгосын эмнэлэгт ингэж явагдана"],"1 접수":["1 Đăng ký","1 挂号","1 Бүртгэл"],"2 진료":["2 Khám","2 看诊","2 Үзлэг"],"3 수납·처방전":["3 Trả tiền · Đơn thuốc","3 缴费·处方","3 Төлбөр·жор"],"4 약국":["4 Nhà thuốc","4 药房","4 Эмийн сан"],"약은 병원이 아니라 근처 약국에서 받아요.":["Thuốc nhận ở nhà thuốc gần đó, không phải ở bệnh viện.","药不在医院拿，要去附近的药房取。","Эмээ эмнэлгээс биш, ойролцоох эмийн сангаас авна."],"지도 앱으로 길찾기를 열어요":["Mở chỉ đường bằng app bản đồ","将在地图App中打开导航","Газрын зургийн аппаар зам заана"],"길찾기":["Chỉ đường","导航","Зам заах"],"진료 카드 준비":["Chuẩn bị Thẻ khám bệnh","准备就诊卡","Үзлэгийн карт бэлдэх"],"화면을 직원·의사에게 보여 주세요":["Hãy đưa màn hình cho nhân viên hoặc bác sĩ xem","请把屏幕给工作人员或医生看","Дэлгэцээ ажилтан, эмчид үзүүлээрэй"],"증상을 아직 안 적었어요":["Bạn chưa ghi triệu chứng","还没有填写症状","Зовуурио хараахан бичээгүй байна"],"증상 1분 입력하기":["Nhập triệu chứng trong 1 phút","1分钟填写症状","Зовуурио 1 минутад оруулах"],"입력":["Nhập","填写","Оруулах"],"접수처에서":["Ở quầy đăng ký","在挂号处","Бүртгэл дээр"],"진료실에서":["Trong phòng khám","在诊室","Үзлэгийн өрөөнд"],"Tôi đến lần đầu. Tôi muốn đăng ký khám.":[null,"我是第一次来。我想挂号。","Би анх удаа ирж байна. Үзлэгт бүртгүүлмээр байна."],"접수처에서 자주 듣는 말":["Câu thường nghe ở quầy đăng ký","挂号处常听到的话","Бүртгэл дээр их сонсогддог үгс"],"누르면 들려줘요":["Chạm để nghe","点一下就能听","Дарвал уншиж өгнө"],"Bạn đến lần đầu à?":[null,"您是第一次来吗？","Та анх удаа ирж байна уу?"],"Cho tôi xem thẻ người nước ngoài.":[null,"请出示外国人登录证。","Гадаад иргэний үнэмлэхээ үзүүлнэ үү."],"Mời bạn ngồi chờ.":[null,"请坐着等一下。","Сууж хүлээнэ үү."],"Tôi bị đau họng và sốt từ hôm qua.":[null,"我从昨天开始喉咙痛、发烧。","Өчигдрөөс хоолой өвдөж, халуурч байна."],"자주 쓰는 문장":["Câu hay dùng","常用句子","Байнга хэрэглэх өгүүлбэр"],"천천히 말씀해 주세요":["Xin hãy nói chậm lại","请慢一点说","Удаан ярьж өгнө үү"],"통역 앱을 써도 될까요?":["Tôi dùng app phiên dịch được không?","可以用翻译App吗？","Орчуулгын апп хэрэглэж болох уу?"],"다시 말씀해 주세요":["Xin hãy nói lại","请再说一遍","Дахин хэлж өгнө үү"],"전체 화면으로 크게 보여 줘요":["Hiện to toàn màn hình","全屏放大显示","Бүтэн дэлгэцээр томоор харуулна"],"🔊 한국어로 읽어 줘요":["🔊 Đọc to bằng tiếng Hàn","🔊 用韩语朗读","🔊 Солонгосоор уншиж өгнө"],"통역 시작":["Bắt đầu phiên dịch","开始翻译","Орчуулга эхлүүлэх"],"통역 전에":["Trước khi phiên dịch","翻译之前","Орчуулгын өмнө"],"Đưa màn hình này cho bác sĩ · 이 화면을 의사에게 보여 주세요":["Đưa màn hình này cho bác sĩ","请把这个屏幕给医生看","Энэ дэлгэцийг эмчид үзүүлээрэй"],"의사가 아래 버튼을 누르면 바로 통역이 시작돼요":["Bác sĩ bấm nút bên dưới là bắt đầu phiên dịch ngay","医生按下面的按钮，翻译就会马上开始","Эмч доорх товчийг дармагц орчуулга эхэлнэ"],"실시간 통역":["Phiên dịch trực tiếp","实时翻译","Шууд орчуулга"],"통역 중 · 녹음 저장 안 함":["Đang phiên dịch · Không lưu ghi âm","翻译中 · 不保存录音","Орчуулж байна · бичлэг хадгалахгүй"],"한국어 (의사) ⇄ Tiếng Việt (나) · 가온이비인후과":["Tiếng Hàn (bác sĩ) ⇄ Tiếng Việt (tôi) · 가온이비인후과","韩语 (医生) ⇄ 中文 (我) · 가온이비인후과","Солонгос (эмч) ⇄ Монгол (би) · 가온이비인후과"],"의사 · 한국어":["Bác sĩ · Tiếng Hàn","医生 · 韩语","Эмч · Солонгос"],"Tôi xem họng nhé. Khi nuốt có đau không?":[null,"我看一下喉咙。吞咽的时候疼吗？","Хоолойг тань үзье. Залгихад өвдөж байна уу?"],"나 · Tiếng Việt":["Tôi · Tiếng Việt","我 · 中文","Би · Монгол"],"Vâng, đau lắm. Tối qua tôi sốt 38 độ.":[null,"是的，很疼。昨晚发烧到38度。","Тийм, их өвдөж байна. Өчигдөр орой 38 хэм хүрч халуурсан."],"Bạn bị viêm họng. Vì bạn dị ứng penicillin, tôi sẽ kê kháng sinh khác.":[null,"是咽喉炎。因为您对青霉素过敏，我会开别的抗生素。","Та хоолойн үрэвсэлтэй байна. Пенициллиний харшилтай тул өөр антибиотик бичиж өгнө."],"쉬운 풀이 · 인후염 = Viêm họng":["Giải thích dễ hiểu · 인후염 = Viêm họng","通俗解释 · 인후염 = 咽喉炎","Хялбар тайлбар · 인후염 = Хоолойн үрэвсэл"],"Họng bị sưng, đỏ do nhiễm trùng. 목 안쪽에 염증이 생긴 것.":["Họng bị sưng, đỏ do nhiễm trùng.","喉咙因感染而红肿。","Халдвараас болж хоолой хавдаж, улайсан байна."],"✓ 제가 이해한 게 맞나요?":["✓ Tôi hiểu vậy có đúng không?","✓ 我理解得对吗？","✓ Би зөв ойлгосон уу?"],"다시 말해 주세요":["Xin hãy nói lại","请再说一遍","Дахин хэлж өгнө үү"],"천천히 말해 주세요":["Xin hãy nói chậm lại","请慢一点说","Удаан ярьж өгнө үү"],"내가 말하기":["Tôi nói","我来说","Би ярих"],"Nhấn giữ để nói":[null,"按住说话","Дараад барьж ярина"],"진료 끝 · 오늘의 진단 보기":["Khám xong · Xem chẩn đoán hôm nay","看诊结束 · 查看今天的诊断","Үзлэг дууслаа · өнөөдрийн оношийг харах"],"진료 요약":["Tóm tắt buổi khám","就诊摘要","Үзлэгийн хураангуй"],"11월 26일 · 가온이비인후과의원":["26/11 · 가온이비인후과의원","11月26日 · 가온이비인후과의원","11 сарын 26 · 가온이비인후과의원"],"오늘의 진단 · Chẩn đoán hôm nay":["Chẩn đoán hôm nay","今天的诊断","Өнөөдрийн онош"],"인후염 · Viêm họng":["Viêm họng · 인후염","咽喉炎 · 인후염","Хоолойн үрэвсэл · 인후염"],"Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ. · 약 먹고 쉬면 며칠 안에 좋아져요.":["Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ.","喉咙发炎了。吃药休息几天就会好转。","Хоолой үрэвссэн байна. Эмээ уугаад амарвал хэдэн өдөрт дээрдэнэ."],"의사가 한 말":["Lời bác sĩ dặn","医生说的话","Эмчийн хэлсэн зүйл"],"Uống hết kháng sinh dù đã đỡ.":[null,"即使好转了，抗生素也要吃完。","Дээрдсэн ч антибиотикоо дуустал уугаарай."],"Uống nước ấm, hạn chế nói nhiều.":[null,"多喝温水，少说话。","Бүлээн ус ууж, бага яриарай."],"Sau 3 ngày còn sốt thì quay lại.":[null,"3天后还发烧就再来。","3 өдрийн дараа ч халуурвал дахин ирээрэй."],"진료비 · 건강보험":["Phí khám · Bảo hiểm y tế","诊疗费 · 健康保险","Үзлэгийн төлбөр · ЭМД"],"6,400원 결제":["Đã trả 6.400 won","已付6,400韩元","6,400 вон төлсөн"],"처방":["Kê đơn","处方","Жор"],"약 3종 · 3일분":["3 loại thuốc · 3 ngày","药3种 · 3天量","3 төрлийн эм · 3 өдрийн"],"<b>약은 병원이 아니라 약국에서 받아요.<\/b> 처방전을 들고 3일 안에 가세요. · Mang đơn thuốc ra nhà thuốc trong 3 ngày.":["<b>Thuốc nhận ở nhà thuốc, không phải ở bệnh viện.<\/b> Mang đơn thuốc ra nhà thuốc trong 3 ngày.","<b>药不在医院拿，要去药房取。<\/b> 请带着处方在3天内去。","<b>Эмээ эмнэлгээс биш, эмийн сангаас авна.<\/b> Жороо аваад 3 өдрийн дотор очоорой."],"대화 내용 저장":["Lưu nội dung hội thoại","保存对话内容","Яриаг хадгалах"],"내 휴대폰에만 · 음성은 저장 안 함":["Chỉ lưu trên máy bạn · Không lưu giọng nói","仅存在我的手机 · 不保存语音","Зөвхөн миний утсанд · дуу хадгалахгүй"],"처방전 찍기":["Chụp đơn thuốc","拍处方","Жорын зураг авах"],"가까운 약국 찾기":["Tìm nhà thuốc gần","找附近的药房","Ойр эмийн сан хайх"],"처방전을 받을 수 있는 가까운 약국":["Nhà thuốc gần đây nhận đơn thuốc","可凭处方取药的附近药房","Жороор эм авч болох ойр эмийн сан"],"처방 약 3종 · 3일분":["3 loại thuốc kê đơn · 3 ngày","处方药3种 · 3天量","Жорын эм 3 төрөл · 3 өдрийн"],"가온이비인후과 · 11/26 발행":["가온이비인후과 · cấp ngày 26/11","가온이비인후과 · 11/26 开具","가온이비인후과 · 11/26-нд бичсэн"],"처방전 유효":["Đơn thuốc còn hạn","处方有效期","Жорын хүчинтэй хугацаа"],"2일":["2 ngày","2天","2 өдөр"],"11/28까지":["Đến 28/11","至11/28","11/28 хүртэл"],"영업 중":["Đang mở","营业中","Ажиллаж байна"],"120m 도보 2분 · 21:00까지":["120m đi bộ 2 phút · mở đến 21:00","120m 步行2分钟 · 营业至21:00","120m явганаар 2 мин · 21:00 хүртэл"],"처방 조제":["Nhận đơn thuốc","处方配药","Жорын эм олгоно"],"영어 가능":["Nói tiếng Anh","可说英语","Англиар ярина"],"📞 02-123-4567 · 약이 있는지 먼저 물어보세요":["📞 02-123-4567 · Hãy hỏi trước xem có thuốc không","📞 02-123-4567 · 请先问问有没有药","📞 02-123-4567 · эм байгаа эсэхийг эхлээд асуугаарай"],"전화":["Gọi điện","电话","Залгах"],"300m 도보 4분 · 22:00까지":["300m đi bộ 4 phút · mở đến 22:00","300m 步行4分钟 · 营业至22:00","300m явганаар 4 мин · 22:00 хүртэл"],"야간":["Mở đêm","夜间","Шөнийн"],"약사에게 보여 주기":["Đưa cho dược sĩ xem","给药师看","Эм зүйчид үзүүлэх"],"Tôi muốn lấy thuốc theo đơn này. · 페니실린 알레르기 있어요.":["Tôi muốn lấy thuốc theo đơn này. · 페니실린 알레르기 있어요 = Tôi bị dị ứng penicillin.","我想按这张处方取药。 · 페니실린 알레르기 있어요 = 我对青霉素过敏","Энэ жороор эм авмаар байна. · 페니실린 알레르기 있어요 = Би пенициллиний харшилтай."],"약 받았어요 · 약봉투 찍기":["Đã nhận thuốc · Chụp túi thuốc","药拿到了 · 拍药袋","Эмээ авлаа · эмийн уутны зураг авах"],"찍어서 번역":["Chụp để dịch","拍照翻译","Зураг авч орчуулах"],"처방전 · 약봉투 · 복약 안내문":["Đơn thuốc · Túi thuốc · Tờ hướng dẫn dùng thuốc","处方 · 药袋 · 服药说明","Жор · эмийн уут · эм уух заавар"],"어떤 종이?":["Loại giấy nào?","哪种纸？","Ямар цаас вэ?"],"자동":["Tự động","自动","Автомат"],"처방전":["Đơn thuốc","处方","Жор"],"약봉투":["Túi thuốc","药袋","Эмийн уут"],"✓ 처방전으로 알아봤어요":["✓ Đã nhận ra là đơn thuốc","✓ 已识别为处方","✓ Жор гэж танилаа"],"A4 처방전 전체가 틀 안에 들어오게 · 밝은 곳에서 찍어 주세요":["Để cả tờ đơn thuốc A4 nằm trong khung · Hãy chụp ở nơi sáng","让整张A4处方进入框内 · 请在明亮处拍摄","A4 жор бүтнээрээ хүрээнд багтахаар · гэрэлтэй газар аваарай"],"어떤 종이를 찍나요? · Bạn đang chụp giấy gì?":["Bạn đang chụp giấy gì?","拍的是哪种纸？","Ямар цаасны зураг авч байна вэ?"],"<b>처방전 · Đơn thuốc<\/b>병원에서 받은 A4 종이.<br>약국에 가기 <strong>전<\/strong>에 찍으면 약 이름과 약국을 찾아요.":["<b>Đơn thuốc · 처방전<\/b>Tờ giấy A4 nhận ở bệnh viện.<br>Chụp <strong>trước<\/strong> khi đến nhà thuốc để tìm tên thuốc và nhà thuốc.","<b>处方 · 처방전<\/b>在医院拿到的A4纸。<br>去药房<strong>之前<\/strong>拍，可查到药名和药房。","<b>Жор · 처방전<\/b>Эмнэлгээс авсан A4 цаас.<br>Эмийн санд очихын <strong>өмнө<\/strong> зургийг нь авбал эмийн нэр, эмийн санг олно."],"<b>약봉투 · Túi thuốc<\/b>약국에서 받은 봉투나 안내문.<br>약을 받은 <strong>후<\/strong>에 찍으면 먹는 법과 알림을 만들어요.":["<b>Túi thuốc · 약봉투<\/b>Túi hoặc tờ hướng dẫn nhận ở nhà thuốc.<br>Chụp <strong>sau<\/strong> khi nhận thuốc để tạo cách uống và lời nhắc.","<b>药袋 · 약봉투<\/b>在药房拿到的袋子或说明单。<br>取药<strong>之后<\/strong>拍，可生成服法和提醒。","<b>Эмийн уут · 약봉투<\/b>Эмийн сангаас авсан уут эсвэл заавар.<br>Эмээ авсны <strong>дараа<\/strong> зургийг нь авбал уух заавар, сануулга үүсгэнэ."],"사진첩에서 고르기 (프로토타입에서는 예시 사진)":["Chọn từ thư viện ảnh (bản thử dùng ảnh mẫu)","从相册选择（原型中为示例照片）","Зургийн цомгоос сонгох (прототипт жишээ зураг)"],"사진첩":["Thư viện ảnh","相册","Цомог"],"플래시 켬":["Đã bật đèn flash","闪光灯已开","Гэрэл асаалаа"],"플래시":["Đèn flash","闪光灯","Гэрэл"],"이렇게 읽었어요":["App đã đọc như sau","识别结果如下","Ингэж уншлаа"],"App đã đọc như sau · 틀린 곳이 있으면 고쳐 주세요":["Nếu có chỗ sai, hãy sửa lại","如有错误请修改","Буруу хэсэг байвал засна уу"],"처방전으로 읽었어요":["Đã đọc là đơn thuốc","已按处方识别","Жор гэж уншлаа"],"약봉투인가요?":["Đây là túi thuốc?","是药袋吗？","Эмийн уут уу?"],"약봉투로 다시 읽기":["Đọc lại là túi thuốc","按药袋重新识别","Эмийн уут гэж дахин унших"],"처방전 · Đơn thuốc":["Đơn thuốc · 처방전","处方 · 처방전","Жор · 처방전"],"11/26 발행 · 약 3종 · 3일분":["Cấp ngày 26/11 · 3 loại thuốc · 3 ngày","11/26 开具 · 药3种 · 3天量","11/26-нд бичсэн · 3 төрлийн эм · 3 өдрийн"],"<b>약국에 가져갈 수 있는 기간: 2일 남음 (11/28까지).<\/b> 처방전 원본 종이를 꼭 가져가세요.":["<b>Thời hạn mang đến nhà thuốc: còn 2 ngày (đến 28/11).<\/b> Nhớ mang theo tờ đơn thuốc gốc.","<b>可去药房取药的期限：还剩2天（至11/28）。<\/b> 请务必带上处方原件。","<b>Эмийн санд авч очих хугацаа: 2 өдөр үлдсэн (11/28 хүртэл).<\/b> Жорын эх цаасыг заавал авч яваарай."],"처방된 약":["Thuốc được kê","处方药品","Жороор бичсэн эм"],"원문 · 번역":["Bản gốc · Bản dịch","原文 · 译文","Эх бичвэр · орчуулга"],"Hạ sốt, giảm đau · 1정 · 하루 3번":["Hạ sốt, giảm đau · 1 viên · ngày 3 lần","退烧、止痛 · 1片 · 每天3次","Халуун бууруулах, өвчин намдаах · 1 шахмал · өдөрт 3 удаа"],"원본 사진에서 이 줄을 보여 줘요":["Hiện dòng này trên ảnh gốc","在原图中显示这一行","Эх зурган дээрх энэ мөрийг харуулна"],"원본":["Ảnh gốc","原图","Эх зураг"],"Kháng viêm · 1정 · 하루 3번":["Kháng viêm · 1 viên · ngày 3 lần","消炎 · 1片 · 每天3次","Үрэвслийн эсрэг · 1 шахмал · өдөрт 3 удаа"],"⚠ 글자가 흐려요 · 확인 필요":["⚠ Chữ bị mờ · Cần kiểm tra","⚠ 字迹模糊 · 需确认","⚠ Үсэг бүдэг байна · шалгах хэрэгтэй"],"Kháng sinh · 1캡슐 · 하루 3번":["Kháng sinh · 1 viên nang · ngày 3 lần","抗生素 · 1粒 · 每天3次","Антибиотик · 1 капсул · өдөрт 3 удаа"],"흐린 글자를 직접 고치거나 약사에게 확인해요":["Tự sửa chữ bị mờ hoặc hỏi lại dược sĩ","可自己修改模糊的字，或请药师确认","Бүдэг үсгийг өөрөө засах эсвэл эм зүйчээс лавлана"],"고치기":["Sửa","修改","Засах"],"알레르기와 비교했어요: <b>페니실린 계열 약 없음<\/b>. 흐린 약은 약사에게 한 번 더 확인하세요.":["Đã so với dị ứng của bạn: <b>không có thuốc nhóm penicillin<\/b>. Thuốc bị mờ chữ, hãy hỏi lại dược sĩ một lần nữa.","已和过敏信息比对：<b>无青霉素类药物<\/b>。模糊的药请再向药师确认一次。","Харшилтай тань тулгаж үзлээ: <b>пенициллиний төрлийн эм алга<\/b>. Бүдэг эмийг эм зүйчээс дахин лавлаарай."],"약봉투 · Túi thuốc":["Túi thuốc · 약봉투","药袋 · 약봉투","Эмийн уут · 약봉투"],"11/26 조제 · 3일분 · 한 봉지에 3알":["Cấp thuốc ngày 26/11 · 3 ngày · mỗi gói 3 viên","11/26 配药 · 3天量 · 每袋3粒","11/26-нд олгосон · 3 өдрийн · нэг уутанд 3 ширхэг"],"찍어 둔 <b>처방전과 같은 약이에요<\/b> (3종 일치)":["<b>Giống thuốc trong đơn thuốc<\/b> bạn đã chụp (khớp 3 loại)","和拍过的<b>处方是同样的药<\/b>（3种一致）","Зургийг нь авсан <b>жортой ижил эм байна<\/b> (3 төрөл таарсан)"],"먹는 법":["Cách uống","服用方法","Уух заавар"],"Cách uống":[null,"服用方法","Уух заавар"],"언제":["Khi nào","何时","Хэзээ"],"하루 3번":["Ngày 3 lần","每天3次","Өдөрт 3 удаа"],"아침·점심·저녁":["Sáng · Trưa · Tối","早·中·晚","Өглөө·өдөр·орой"],"시간":["Thời điểm","时间","Цаг"],"식후 30분":["Sau ăn 30 phút","饭后30分钟","Хоолны дараа 30 мин"],"밥 먹고 30분 뒤":["Ăn xong 30 phút rồi uống","吃完饭30分钟后","Хоол идээд 30 минутын дараа"],"기간":["Bao lâu","期限","Хугацаа"],"3일":["3 ngày","3天","3 өдөр"],"한 봉지에 든 약":["Thuốc trong một gói","一袋里的药","Нэг уутанд байгаа эм"],"흰색 둥근 알 · 해열·진통제":["Viên tròn trắng · 해열·진통제","白色圆片 · 해열·진통제","Цагаан дугуй шахмал · 해열·진통제"],"Hạ sốt, giảm đau":[null,"退烧、止痛","Халуун бууруулах, өвчин намдаах"],"틀린 글자를 고칠 수 있어요":["Có thể sửa chữ sai","可以修改识别错的字","Буруу үсгийг засаж болно"],"노란 알 · 소염제":["Viên vàng · 소염제","黄色药片 · 소염제","Шар шахмал · 소염제"],"Kháng viêm · giảm sưng họng":[null,"消炎 · 缓解喉咙肿","Үрэвслийн эсрэг · хоолойн хаванг бууруулна"],"캡슐 · 항생제":["Viên nang · 항생제","胶囊 · 항생제","Капсул · 항생제"],"Kháng sinh · uống hết 3 ngày":[null,"抗生素 · 3天吃完","Антибиотик · 3 өдөр дуустал ууна"],"종이와 내용이 같아요":["Nội dung giống trên giấy","与纸上内容一致","Цаастай агуулга ижил байна"],"Nội dung giống trên giấy · 확인해야 다음으로 갈 수 있어요":["Cần xác nhận để sang bước tiếp","确认后才能进入下一步","Баталсны дараа л цааш үргэлжилнэ"],"사진은 내 휴대폰에만 저장돼요 · 확인 후 지울 수 있어요":["Ảnh chỉ lưu trên máy bạn · Có thể xóa sau khi xác nhận","照片仅存在我的手机 · 确认后可删除","Зураг зөвхөн миний утсанд хадгалагдана · шалгасны дараа устгаж болно"],"복약 안내":["Hướng dẫn dùng thuốc","服药指导","Эм уух заавар"],"인후염 · 3일분 (11/26–11/28)":["Viêm họng · 3 ngày (26/11–28/11)","咽喉炎 · 3天量 (11/26–11/28)","Хоолойн үрэвсэл · 3 өдрийн (11/26–11/28)"],"아직 등록된 약이 없어요":["Chưa có thuốc nào","还没有登记的药","Бүртгэсэн эм хараахан алга"],"Chưa có thuốc nào. 처방전이나 약봉투를 찍으면 먹는 법과 알림이 여기에 생겨요.":["Chụp đơn thuốc hoặc túi thuốc, cách uống và lời nhắc sẽ hiện ở đây.","拍下处方或药袋，服法和提醒就会显示在这里。","Жор эсвэл эмийн уутны зураг авбал уух заавар, сануулга энд гарна."],"처방전·약봉투 찍기":["Chụp đơn thuốc · túi thuốc","拍处方·药袋","Жор · эмийн уутны зураг авах"],"새 약을 받았다면 찍어서 등록해요":["Nhận thuốc mới thì chụp để lưu lại","拿到新药就拍照登记","Шинэ эм авсан бол зургийг нь авч бүртгээрэй"],"함께 보기":["Xem cùng","一起查看","Хамт үзэх"],"오늘 먹을 약":["Thuốc hôm nay","今天要吃的药","Өнөөдөр уух эм"],"1 / 3 완료":["Xong 1 / 3","已完成 1 / 3","1 / 3 болсон"],"아침":["Sáng","早上","Өглөө"],"✓ 먹었어요":["✓ Đã uống","✓ 吃过了","✓ Уусан"],"점심":["Trưa","中午","Өдөр"],"알림":["Nhắc","提醒","Сануулга"],"저녁":["Tối","晚上","Орой"],"식후 30분 = <b>밥 먹고 30분 뒤<\/b> · Ăn xong 30 phút rồi uống":["식후 30분 = <b>ăn xong 30 phút rồi uống<\/b>","식후 30분 = <b>吃完饭30分钟后服用<\/b>","식후 30분 = <b>хоол идээд 30 минутын дараа<\/b>"],"한 번에 먹는 약 3종":["Mỗi lần uống 3 loại","一次服用的药 3种","Нэг удаад уух 3 төрлийн эм"],"다시 찍기":["Chụp lại","重新拍","Дахин зураг авах"],"Hạ sốt, giảm đau · làm hết sốt và đau họng":[null,"退烧、止痛 · 退烧并缓解喉咙痛","Халуун бууруулах, өвчин намдаах · халуун, хоолойн өвдөлтийг намдаана"],"1정":["1 viên","1片","1 шахмал"],"1캡슐":["1 viên nang","1粒","1 капсул"],"페니실린 계열 아님 ✓":["Không thuộc nhóm penicillin ✓","非青霉素类 ✓","Пенициллиний төрөл биш ✓"],"Kháng sinh · uống hết 3 ngày dù đã đỡ":[null,"抗生素 · 即使好转也要吃满3天","Антибиотик · дээрдсэн ч 3 өдөр дуустал ууна"],"먹는 동안 <b>술 금지<\/b>, 졸릴 수 있어요. · Không uống rượu, có thể buồn ngủ.":["Trong thời gian uống thuốc <b>không uống rượu<\/b>, có thể buồn ngủ.","服药期间<b>禁止饮酒<\/b>，可能会犯困。","Ууж байх хугацаанд <b>архи ууж болохгүй<\/b>, нойр хүрч магадгүй."],"알림이 켜져 있어요 (13:30, 19:30)":["Lời nhắc đang bật (13:30, 19:30)","提醒已开启 (13:30, 19:30)","Сануулга асаалттай байна (13:30, 19:30)"],"🔔 알림 켜짐":["🔔 Đã bật nhắc","🔔 提醒已开","🔔 Сануулга асаалттай"],"약사에게 보여 줄 질문 문장을 만들어요":["Tạo câu hỏi để đưa cho dược sĩ xem","生成给药师看的提问句子","Эм зүйчид үзүүлэх асуултын өгүүлбэр бэлдэнэ"],"약사에게 질문":["Hỏi dược sĩ","问药师","Эм зүйчээс асуух"],"건강 프로필":["Hồ sơ sức khỏe","健康档案","Эрүүл мэндийн профайл"],"24세 · 여 · 유학(D-2) · Tiếng Việt":["24 tuổi · Nữ · Du học (D-2) · Tiếng Việt","24岁 · 女 · 留学(D-2) · 中文","24 настай · эм · суралцах (D-2) · Монгол"],"언어 · 체류":["Ngôn ngữ · Lưu trú","语言 · 居留","Хэл · оршин суух"],"Tiếng Việt · 유학(D-2)":["Tiếng Việt · Du học (D-2)","中文 · 留学(D-2)","Монгол · суралцах (D-2)"],"국민건강보험 (지역가입)":["Bảo hiểm y tế (diện khu vực)","国民健康保险（地区参保）","Үндэсний эрүүл мэндийн даатгал (орон нутгийн)"],"약 알레르기":["Dị ứng thuốc","药物过敏","Эмийн харшил"],"⚠ 페니실린":["⚠ Penicillin","⚠ 青霉素","⚠ Пенициллин"],"알레르기를 입력해요 (민감정보 동의 후 저장)":["Nhập dị ứng (lưu sau khi bạn đồng ý về thông tin nhạy cảm)","填写过敏信息（同意敏感信息后保存）","Харшлаа оруулна (эмзэг мэдээллийн зөвшөөрлийн дараа хадгална)"],"+ 입력하기":["+ Nhập","+ 填写","+ Оруулах"],"복용 중인 약 · 만성 질환":["Thuốc đang dùng · Bệnh mạn tính","在服药物 · 慢性病","Ууж буй эм · архаг өвчин"],"없음":["Không có","无","Байхгүй"],"비상 연락처":["Liên hệ khẩn cấp","紧急联系人","Яаралтай үед холбогдох хүн"],"1명 등록됨":["Đã lưu 1 người","已登记1人","1 хүн бүртгэсэн"],"비상 연락처를 추가해요":["Thêm liên hệ khẩn cấp","添加紧急联系人","Яаралтай үед холбогдох хүн нэмнэ"],"+ 추가하기":["+ Thêm","+ 添加","+ Нэмэх"],"<b>건강 정보는 내 휴대폰에만 저장돼요.<\/b> 알레르기·질환은 민감정보라서 입력할 때 따로 동의를 받아요. 언제든 지울 수 있어요.":["<b>Thông tin sức khỏe chỉ lưu trên máy bạn.<\/b> Dị ứng và bệnh là thông tin nhạy cảm nên khi nhập, app sẽ xin bạn đồng ý riêng. Bạn có thể xóa bất cứ lúc nào.","<b>健康信息仅保存在我的手机上。<\/b> 过敏和疾病属于敏感信息，填写时会另外征得同意。可随时删除。","<b>Эрүүл мэндийн мэдээлэл зөвхөн миний утсанд хадгалагдана.<\/b> Харшил, өвчин нь эмзэг мэдээлэл тул оруулах үед тусад нь зөвшөөрөл авна. Хэзээ ч устгаж болно."],"진료 카드에 자동으로 넣기":["Tự động thêm vào Thẻ khám bệnh","自动加入就诊卡","Үзлэгийн картад автоматаар оруулах"],"알레르기·복용약을 의사에게 함께 보여 줘요":["Cho bác sĩ xem cả dị ứng và thuốc đang dùng","把过敏和在服药物一起给医生看","Харшил, ууж буй эмийг эмчид хамт үзүүлнэ"],"진료 기록":["Lịch sử khám","就诊记录","Үзлэгийн түүх"],"아직 진료 기록이 없어요. 진료가 끝나면 요약이 여기에 저장돼요.":["Chưa có lịch sử khám. Khám xong, bản tóm tắt sẽ được lưu ở đây.","还没有就诊记录。看诊结束后，摘要会保存在这里。","Үзлэгийн түүх хараахан алга. Үзлэг дуусахад хураангуй энд хадгалагдана."],"기기에만 저장":["Chỉ lưu trên máy","仅存于设备","Зөвхөн төхөөрөмжид"],"인후염 · 약 3일분":["Viêm họng · thuốc 3 ngày","咽喉炎 · 药3天量","Хоолойн үрэвсэл · 3 өдрийн эм"],"요약 보기":["Xem tóm tắt","查看摘要","Хураангуй харах"],"장염 · 약 2일분":["Viêm ruột · thuốc 2 ngày","肠炎 · 药2天量","Гэдэсний үрэвсэл · 2 өдрийн эм"],"지난 진료 요약 (예시)":["Tóm tắt lần khám trước (ví dụ)","以往就诊摘要（示例）","Өмнөх үзлэгийн хураангуй (жишээ)"],"↺ 프로토타입 처음 상태로 (발표·테스트용)":["↺ Đưa bản thử về trạng thái đầu (để trình bày, thử nghiệm)","↺ 恢复原型初始状态（演示·测试用）","↺ Прототипийг эхний байдалд (танилцуулга·туршилтад)"],"홈":["Trang chủ","首页","Нүүр"],"통역":["Phiên dịch","翻译","Орчуулга"],"내 약":["Thuốc","我的药","Миний эм"],"프로필":["Hồ sơ","我的","Профайл"],"119 응급 · 의료상담":["119 Cấp cứu · Tư vấn y tế","119 急救 · 医疗咨询","119 яаралтай · эмнэлгийн зөвлөгөө"],"24시간 · 구급차, 응급처치 안내, 지금 여는 병원·약국 안내":["24 giờ · Xe cấp cứu, hướng dẫn sơ cứu, chỉ bệnh viện và nhà thuốc đang mở","24小时 · 救护车、急救指导、正在营业的医院和药房","24 цаг · түргэн тусламж, анхны тусламжийн заавар, одоо ажиллаж буй эмнэлэг·эмийн сан"],"📞 119에 전화를 걸어요 (프로토타입)":["📞 Đang gọi 119 (bản thử)","📞 正在拨打119（原型）","📞 119 руу залгана (прототип)"],"119 전화하기":["Gọi 119","拨打119","119 руу залгах"],"전화하면 이렇게 말하세요":["Khi gọi, hãy nói thế này","接通后请这样说","Залгаад ингэж хэлээрэй"],"Tôi là người nước ngoài. Xin cho tôi phiên dịch tiếng Việt.":[null,"我是外国人。请帮我安排中文翻译。","Би гадаад хүн. Монгол хэлний орчуулагч өгнө үү."],"🔊 대신 읽어 주기":["🔊 Đọc giúp tôi","🔊 代我朗读","🔊 Миний оронд унших"],"지금 위치":["Vị trí hiện tại","当前位置","Одоогийн байршил"],"예시 주소 · 위치 권한으로 자동 표시":["Địa chỉ mẫu · Tự hiện khi cho phép vị trí","示例地址 · 授权定位后自动显示","Жишээ хаяг · байршлын зөвшөөрлөөр автоматаар гарна"],"📞 1345 외국인종합안내센터로 연결 (프로토타입)":["📞 Nối máy đến 1345 – Trung tâm hỗ trợ người nước ngoài (bản thử)","📞 正在接通1345外国人综合咨询中心（原型）","📞 1345 Гадаад иргэдийн мэдээллийн төвтэй холбоно (прототип)"],"1345 외국어 전화 통역":["1345 Phiên dịch qua điện thoại","1345 外语电话翻译","1345 гадаад хэлний утсан орчуулга"],"닫기":["Đóng","关闭","Хаах"],"처음 상태로 돌아갈까요?":["Quay về trạng thái đầu?","要恢复到初始状态吗？","Эхний байдалд буцах уу?"],"지금까지 누른 것(진료 여정, 필터, 체크, 통역 대화, 복약 기록)이 모두 지워져요.":["Mọi thứ bạn đã bấm (hành trình khám, bộ lọc, mục đã đánh dấu, hội thoại phiên dịch, lịch sử uống thuốc) sẽ bị xóa hết.","之前点选的内容（就诊流程、筛选、勾选、翻译对话、服药记录）将全部清除。","Одоог хүртэл дарсан бүхэн (үзлэгийн явц, шүүлтүүр, тэмдэглэгээ, орчуулгын яриа, эм уусан бүртгэл) устана."],"시작 설정부터 다시":["Làm lại từ thiết lập ban đầu","从初始设置重新开始","Эхний тохиргооноос дахин"],"홈에서 다시 (첫 사용자)":["Làm lại từ Trang chủ (người dùng mới)","从首页重新开始（新用户）","Нүүрээс дахин (шинэ хэрэглэгч)"],"취소":["Hủy","取消","Цуцлах"],"언어 · Ngôn ngữ":["Ngôn ngữ","语言","Хэл"],"화면 언어와 통역 언어를 바꿔요. 바로 적용돼요.":["Đổi ngôn ngữ màn hình và ngôn ngữ phiên dịch. Áp dụng ngay.","切换界面语言和翻译语言，立即生效。","Дэлгэцийн болон орчуулгын хэлийг солино. Шууд үйлчилнэ."],"Tiếng Việt로 말해 주세요":["Hãy nói bằng tiếng Việt","请用中文说","Монголоор ярина уу"],"듣는 중… · Đang nghe":["Đang nghe…","正在听…","Сонсож байна…"],"“Tôi bị đau họng và sốt từ hôm qua.”":[null,"“我从昨天开始喉咙痛、发烧。”","“Өчигдрөөс хоолой өвдөж, халуурч байна.”"],"→ 목 · 열 · 어제부터":["→ Họng · Sốt · Từ hôm qua","→ 喉咙 · 发烧 · 从昨天起","→ Хоолой · халуун · өчигдрөөс"],"목·열·어제로 골랐어요. 확인해 주세요":["Đã chọn: họng · sốt · hôm qua. Bạn kiểm tra lại nhé","已选好 喉咙·发烧·昨天，请确认","Хоолой · халуун · өчигдөр гэж сонголоо. Шалгана уу"],"이대로 적용":["Áp dụng","就这样应用","Ингээд хэрэглэх"],"직장 건강보험일 가능성이 높아요":["Nhiều khả năng bạn có BHYT qua nơi làm việc","很可能是职场健康保险","Ажлын газрын ЭМД байх магадлал өндөр"],"회사를 통해 가입돼요. 외국인등록증으로 확인할 수 있어요.":["Bạn được tham gia qua công ty. Có thể kiểm tra bằng thẻ người nước ngoài.","通过公司参保，可凭外国人登录证确认。","Компаниараа дамжуулж даатгуулна. Гадаад иргэний үнэмлэхээр шалгаж болно."],"결혼이민(F-6)은 입국한 날부터 적용돼요.":["Diện kết hôn (F-6) được áp dụng từ ngày nhập cảnh.","结婚移民(F-6)从入境当天起适用。","Гэрлэлтийн визтэй (F-6) бол ирсэн өдрөөсөө хамрагдана."],"영주(F-5)는 입국일부터, 그 밖의 장기 체류는 6개월 뒤부터 적용돼요.":["Vĩnh trú (F-5) được áp dụng từ ngày nhập cảnh, các diện dài hạn khác sau 6 tháng.","永住(F-5)从入境当天起适用，其他长期居留从6个月后起适用。","Байнгын оршин суугч (F-5) ирсэн өдрөөсөө, бусад урт хугацааны оршин суугч 6 сарын дараа хамрагдана."],"6개월 이상 지내면 가입 대상이에요":["Ở từ 6 tháng trở lên thì thuộc diện tham gia","居住满6个月即为参保对象","6 сараас дээш байвал хамрагдана"],"한국에 온 지 6개월이 안 됐다면 아직 적용이 안 될 수 있어요.":["Nếu bạn đến Hàn Quốc chưa đủ 6 tháng thì có thể chưa được áp dụng.","来韩国不满6个月的话，可能还不能适用。","Солонгост ирээд 6 сар болоогүй бол хараахан хамрагдаагүй байж магадгүй."],"건강보험 대상이 아니에요":["Bạn không thuộc diện Bảo hiểm y tế","不属于健康保险对象","Эрүүл мэндийн даатгалд хамрагдахгүй"],"여행자보험이 있으면 진료 후 영수증으로 청구해요. 예상 진료비는 보험 없음 기준으로 보여 드려요.":["Nếu có bảo hiểm du lịch, sau khi khám hãy dùng hóa đơn để yêu cầu bồi thường. Phí khám dự kiến được tính theo mức không có bảo hiểm.","有旅行保险的话，看诊后凭收据申请理赔。预计诊疗费按无保险显示。","Аяллын даатгалтай бол үзлэгийн дараа баримтаараа нөхөн төлбөр нэхэмжилнэ. Үзлэгийн төлбөрийг даатгалгүйгээр тооцож харуулна."],"Uống thuốc 3 ngày, sau ăn 30 phút.":[null,"药吃3天，饭后30分钟服用。","Эмээ 3 өдөр, хоол идээд 30 минутын дараа уугаарай."],"Tôi hiểu rồi. Tôi có được uống rượu không?":[null,"我明白了。我可以喝酒吗？","Ойлголоо. Архи ууж болох уу?"],"병원에 도착하면 진료 카드 보여 주기":["Đến bệnh viện thì đưa Thẻ khám bệnh","到医院后出示就诊卡","Эмнэлэгт очоод үзлэгийн картаа үзүүлэх"],"복약이 끝났어요":["Bạn đã uống xong thuốc","服药结束了","Эм ууж дууслаа"],"✓ 약봉투로 알아봤어요":["✓ Đã nhận ra là túi thuốc","✓ 已识别为药袋","✓ Эмийн уут гэж танилаа"],"처방전 모드":["Chế độ đơn thuốc","处方模式","Жорын горим"],"약봉투 모드":["Chế độ túi thuốc","药袋模式","Эмийн уутны горим"],"봉투 앞면의 글자가 모두 보이게 · 구겨진 곳은 펴 주세요":["Để thấy rõ hết chữ ở mặt trước túi · Vuốt phẳng chỗ bị nhàu","让袋子正面的字全部可见 · 请把褶皱处抚平","Уутны нүүрэн талын үсэг бүгд харагдахаар · үрчийсэн хэсгийг тэнийлгээрэй"],"복약 알림 설정하기":["Cài nhắc uống thuốc","设置服药提醒","Эм уух сануулга тохируулах"],"약봉투로 읽었어요":["Đã đọc là túi thuốc","已按药袋识别","Эмийн уут гэж уншлаа"],"처방전인가요?":["Đây là đơn thuốc?","是处方吗？","Жор уу?"],"처방전으로 다시 읽기":["Đọc lại là đơn thuốc","按处方重新识别","Жор гэж дахин унших"],"처음 상태로 돌아왔어요":["Đã quay về trạng thái đầu","已恢复到初始状态","Эхний байдалд буцлаа"],"처방전으로 다시 읽었어요":["Đã đọc lại là đơn thuốc","已按处方重新识别","Жор гэж дахин уншлаа"],"약봉투로 다시 읽었어요":["Đã đọc lại là túi thuốc","已按药袋重新识别","Эмийн уут гэж дахин уншлаа"],"통역을 시작했어요 · 의사가 말하면 바로 번역돼요":["Đã bắt đầu phiên dịch · Bác sĩ nói là dịch ngay","翻译已开始 · 医生一说话就会翻译","Орчуулга эхэллээ · эмч ярихад шууд орчуулна"],"다음 약 · 저녁 19:30":["Thuốc tiếp theo · Tối 19:30","下次服药 · 晚上 19:30","Дараагийн эм · орой 19:30"],"오늘 약을 다 먹었어요":["Hôm nay bạn đã uống hết thuốc","今天的药都吃完了","Өнөөдрийн эмээ бүгдийг уулаа"],"✓ 점심 약을 먹었다고 기록했어요":["✓ Đã ghi lại: đã uống thuốc buổi trưa","✓ 已记录：中午的药吃过了","✓ Өдрийн эмээ уусан гэж тэмдэглэлээ"],"다행이에요! 기록은 마이에 남아 있어요":["Mừng quá! Lịch sử vẫn được lưu trong Hồ sơ","太好了！记录保存在“我的”里","Сайн байна! Бүртгэл Профайлд хадгалагдсан"],"약 1만 8천~2만 8천 원":["Khoảng 18.000–28.000 won","约18,000~28,000韩元","~18,000–28,000 вон"],"보험 없이 기준":["Tính theo mức không bảo hiểm","按无保险计算","Даатгалгүйгээр"],"보험 없이 낼 때":["Khi trả không có bảo hiểm","无保险自付时","Даатгалгүй төлөхөд"],"건강보험 적용할 때":["Khi áp dụng BHYT","适用健康保险时","ЭМД-тай төлөхөд"],"건강보험이 있으면":["Nếu có bảo hiểm y tế","有健康保险时","ЭМД-тай бол"],"건강보험 적용 기준 금액으로 보여 드려요 · 진료비의 약 30%":["Số tiền tính theo mức có BHYT · khoảng 30% phí khám","按健康保险适用金额显示 · 约为诊疗费的30%","ЭМД-тай үеийн дүнгээр харуулна · үзлэгийн төлбөрийн ~30%"],"보험 없이 낼 때 기준 금액으로 보여 드려요 · 진료비 전체":["Số tiền tính theo mức không có bảo hiểm · toàn bộ phí khám","按无保险自付金额显示 · 诊疗费全额","Даатгалгүй үеийн дүнгээр харуулна · үзлэгийн төлбөр бүтнээр"],"Tôi bị đau họng và sốt từ hôm qua":[null,"我从昨天开始喉咙痛、发烧","Өчигдрөөс хоолой өвдөж, халуурч байна"],"Nói bằng tiếng Việt":[null,"用中文说","Монголоор яриарай"],"Hơi đau":[null,"轻微疼","Бага зэрэг өвдөнө"],"Rất đau":[null,"非常疼","Маш их өвдөнө"],"Tai Mũi Họng":[null,"耳鼻喉科","Чих хамар хоолой"],"Tiền thuốc trả riêng ở nhà thuốc":[null,"药费在药房另付","Эмийн төлбөрийг эмийн санд тусад нь төлнө"],"Đưa màn hình này cho bác sĩ":[null,"请把这个屏幕给医生看","Энэ дэлгэцийг эмчид үзүүлээрэй"],"Viêm họng":[null,"咽喉炎","Хоолойн үрэвсэл"],"Họng bị sưng, đỏ do nhiễm trùng.":[null,"喉咙因感染而红肿。","Халдвараас болж хоолой хавдаж, улайсан байна."],"Chẩn đoán hôm nay":[null,"今天的诊断","Өнөөдрийн онош"],"Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ.":[null,"喉咙发炎了。吃药休息几天就会好转。","Хоолой үрэвссэн байна. Эмээ уугаад амарвал хэдэн өдөрт дээрдэнэ."],"Mang đơn thuốc ra nhà thuốc trong 3 ngày.":[null,"请带着处方在3天内去药房。","Жороо 3 өдрийн дотор эмийн санд аваачаарай."],"Tôi muốn lấy thuốc theo đơn này.":[null,"我想按这张处方取药。","Энэ жороор эм авмаар байна."],"Bạn đang chụp giấy gì?":[null,"拍的是哪种纸？","Ямар цаасны зураг авч байна вэ?"],"Đơn thuốc":[null,"处方","Жор"],"Túi thuốc":[null,"药袋","Эмийн уут"],"App đã đọc như sau":[null,"App识别结果如下","Апп ингэж уншлаа"],"Kháng viêm":[null,"消炎","Үрэвслийн эсрэг"],"Kháng sinh":[null,"抗生素","Антибиотик"],"Nội dung giống trên giấy":[null,"与纸上内容一致","Цаастай агуулга ижил байна"],"Chưa có thuốc nào.":[null,"还没有药。","Эм хараахан алга."],"Ăn xong 30 phút rồi uống":[null,"吃完饭30分钟后服用","Хоол идээд 30 минутын дараа ууна"],"Không uống rượu, có thể buồn ngủ.":[null,"不能喝酒，可能会犯困。","Архи ууж болохгүй, нойр хүрч магадгүй."],"Ngôn ngữ":[null,"语言","Хэл"],"Đang nghe":[null,"正在听","Сонсож байна"],"Tiếng Việt":[null,"中文","Монгол"],"베트남어":[null,"중국어","몽골어"],"tiếng Việt":[null,"中文","монгол хэл"]}</script>
+<script>
+/* 언어 전환: 원문(한국어·베트남어)을 키로 하는 사전 D = {원문:[vi,zh,mn]}.
+   화면 글자는 실행 중에 바꾸고, 스크립트가 나중에 넣는 글자는 MutationObserver로 따라간다.
+   data-keep = 한국어 그대로(의사·약사에게 보여 주는 말, 원문), data-tx = 태그가 섞인 문장을 통째로 번역,
+   data-noi18n = 손대지 않음(언어 이름 등). */
+(function(){
+var D={};try{D=JSON.parse(document.getElementById('i18n-data').textContent)}catch(e){}
+var FRK=["Tôi bị đau họng và sốt từ hôm qua", "Nói bằng tiếng Việt", "Hơi đau", "Rất đau", "Tai Mũi Họng", "Tiền thuốc trả riêng ở nhà thuốc", "Đưa màn hình này cho bác sĩ", "Viêm họng", "Họng bị sưng, đỏ do nhiễm trùng.", "Chẩn đoán hôm nay", "Họng bị viêm. Uống thuốc và nghỉ ngơi vài ngày sẽ đỡ.", "Mang đơn thuốc ra nhà thuốc trong 3 ngày.", "Tôi muốn lấy thuốc theo đơn này.", "Bạn đang chụp giấy gì?", "Đơn thuốc", "Túi thuốc", "App đã đọc như sau", "Hạ sốt, giảm đau", "Kháng viêm", "Kháng sinh", "Nội dung giống trên giấy", "Chưa có thuốc nào.", "Ăn xong 30 phút rồi uống", "Không uống rượu, có thể buồn ngủ.", "Ngôn ngữ", "Đang nghe", "Tiếng Việt", "베트남어", "tiếng Việt"];
+var NAMES={ko:'한국어',vi:'Tiếng Việt',zh:'中文',mn:'Монгол'},KN={ko:'',vi:'베트남어',zh:'중국어',mn:'몽골어'},IX={vi:0,zh:1,mn:2};
+var q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];
+var lang=NAMES[q]?q:'ko',my=lang==='ko'?'vi':lang;
+var phone=document.getElementById('phone'),HAN=/[가-힣]/,miss={};
+var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+function norm(s){return s.replace(/\s+/g,' ').trim()}
+FRK.sort(function(a,b){return b.length-a.length});
+function frag(s){if(my==='vi')return s;var i=IX[my];FRK.forEach(function(k){var e=D[k];if(e&&e[i]&&s.indexOf(k)>-1)s=s.split(k).join(e[i])});return s}
+function T(s,keep){var k=norm(s);if(!k)return s;var e=keep?null:D[k],v;
+ if(e){if(lang!=='ko')v=e[IX[lang]];else if(my!=='vi'&&!HAN.test(k))v=e[IX[my]]}
+ if(v)return s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0];
+ if(!keep&&!e&&lang!=='ko'&&HAN.test(k))miss[k]=1;
+ return frag(s)}
+var tn=new WeakMap(),te=new WeakMap(),busy=false;
+function texts(){var w=document.createTreeWalker(phone,NodeFilter.SHOW_TEXT,null),n,a=[];
+ while(n=w.nextNode()){var p=n.parentElement;if(p&&!p.closest('style,script,[data-noi18n],[data-tx]'))a.push(n)}return a}
+function isKeep(n){var k=n.parentElement.closest('[data-keep],.vn');return !!(k&&k.hasAttribute('data-keep'))}
+function apply(){if(busy)return;busy=true;
+ phone.setAttribute('data-ui',lang);
+ texts().forEach(function(n){var cur=n.nodeValue,r=tn.get(n);
+  if(!r||r.s!==cur){if(!norm(cur))return;r={o:cur,s:cur};tn.set(n,r)}
+  var out=T(r.o,isKeep(n));if(out!==cur){r.s=out;n.nodeValue=out}});
+ $$('#phone [data-tx]').forEach(function(el){var cur=el.innerHTML,r=te.get(el);
+  if(!r||r.s!==cur){r={o:cur,s:cur};te.set(el,r)}
+  var out=T(r.o,false);if(out!==cur){el.innerHTML=out;r.s=el.innerHTML}});
+ busy=false}
+function sync(){document.documentElement.lang=lang;
+ $$('.lgn').forEach(function(x){x.textContent=NAMES[lang]+' ▾'});
+ $$('#shLang .lrow').forEach(function(b){var l=b.getAttribute('data-lang'),on=l===lang;b.classList.toggle('on',on);b.lastElementChild.textContent=(on?'✓ ':'')+KN[l]});
+ $$('#s01 .lgrid .chip').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===my)})}
+function setLang(l){if(!NAMES[l])return;lang=l;if(l!=='ko')my=l;sync();apply()}
+$$('#phone .lang').forEach(function(b){if(b.hasAttribute('data-toggle-which'))return;b.setAttribute('data-sheet','shLang');
+ [].slice.call(b.childNodes).forEach(function(c){if(c.nodeType===3)b.removeChild(c)});
+ var s=document.createElement('span');s.className='lgn';s.setAttribute('data-noi18n','');b.appendChild(s)});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+ var t=e.target.closest('[data-lang]');if(t){setLang(t.getAttribute('data-lang'));return}
+ if(e.target.closest('#s01 .lgrid'))setTimeout(sync,0)});
+sync();apply();
+new MutationObserver(apply).observe(phone,{childList:true,subtree:true,characterData:true});
+window.__i18n={D:D,miss:miss,setLang:setLang,get lang(){return lang},
+ scan:function(){var o={};function add(s,t){var k=norm(s);if(k&&/[^\x00-\x7F]/.test(k.replace(/[·★●✓⚡＋－›▾⇄→“”…↺○℃–⚠🔊🎙📞🔔]/g,'')))o[k]=t}
+  texts().forEach(function(n){if(!isKeep(n))add((tn.get(n)||{o:n.nodeValue}).o,'t')});
+  $$('#phone [data-tx]').forEach(function(el){add((te.get(el)||{o:el.innerHTML}).o,'h')});
+  $$('#phone [data-toast]').forEach(function(el){add(el.getAttribute('data-toast'),'toast')});
+  $$('#phone [data-l]').forEach(function(el){add(el.getAttribute('data-l'),'t')});return o}};
 })();
 </script>
 </body>
